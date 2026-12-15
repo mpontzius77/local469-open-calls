@@ -1,0 +1,5 @@
+.env
+_*.html
+_*.py
+__pycache__/
+*.pyc

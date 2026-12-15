@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UA Local 469 open calls</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e2d9cc;
+      --card: #fffdf8;
+      --red: #9f1d2c;
+      --green: #1f6b45;
+      --blue: #1d4e89;
+      --gold: #8a5a00;
+      --shadow: 0 10px 30px rgba(40, 28, 12, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: "Segoe UI", Candara, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      padding: 18px 22px 12px;
+      background: #1c1915;
+      color: #f7f1e6;
+    }
+    header h1 { margin: 0; font-size: 22px; letter-spacing: 0.01em; }
+    header p { margin: 4px 0 0; color: #d9d0c3; font-size: 14px; }
+    .stats { display: flex; gap: 18px; font-size: 13px; color: #f0e6d6; }
+    .stats b { display: block; font-size: 20px; color: white; }
+    .note {
+      margin: 0;
+      padding: 10px 22px;
+      background: #fff8e8;
+      color: #5a4314;
+      border-bottom: 1px solid #ead7a4;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .zipbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 22px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    .zipbar label { font-weight: 700; font-size: 14px; }
+    .zipbar input {
+      width: 7.5rem;
+      border: 1px solid #d5cbbd;
+      background: white;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      letter-spacing: 0.04em;
+    }
+    .zipbar button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--red);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zipbar button:hover { background: #7e1623; }
+    #zip-status { color: var(--muted); font-size: 13px; }
+    #zip-status.error { color: var(--red); font-weight: 650; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(340px, 46%) 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    .map-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+    #map { flex: 1; min-height: 340px; background: #d7e3d4; }
+    #chart-wrap {
+      height: 176px;
+      background: white;
+      border-top: 1px solid var(--line);
+      padding: 8px 10px 4px;
+    }
+    #chart-wrap h2 { margin: 0 0 2px; font-size: 13px; }
+    #chart-wrap p { margin: 0; color: var(--muted); font-size: 12px; }
+    #chart { width: 100%; height: 132px; display: block; }
+    aside {
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: #f7f4ee;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: #f7f4ee;
+      border-bottom: 1px solid var(--line);
+    }
+    input[type="search"] {
+      flex: 1;
+      border: 1px solid #d5cbbd;
+      background: white;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    .group { padding: 8px 12px 4px; }
+    .place {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .place header {
+      display: block;
+      background: white;
+      color: var(--ink);
+      padding: 12px 14px 10px;
+      cursor: pointer;
+    }
+    .place header:hover { background: #fff8ee; }
+    .place h2 { margin: 0; font-size: 16px; }
+    .place .addr { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .place .best { margin-top: 6px; font-size: 13px; color: var(--green); font-weight: 650; }
+    .call {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .call.inc { box-shadow: inset 4px 0 0 #b45309; background: #fff8eb; }
+    .call:hover { background: #fff8ee; }
+    .call h3 { margin: 0 0 4px; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .payline { margin: 6px 0; font-size: 14px; }
+    .payline strong { font-size: 16px; }
+    .chip {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #efe8dc;
+      font-size: 12px;
+    }
+    .chip.gold { background: #ffe8a3; color: #6a4800; }
+    .chip.blue { background: #e3eefc; color: #163e72; }
+    .qual { margin: 8px 0 0; font-size: 13px; line-height: 1.4; }
+    .unmatched-label {
+      margin: 4px 12px 8px;
+      font-size: 13px;
+      color: var(--red);
+      font-weight: 650;
+    }
+    .inc-label {
+      background: #b45309;
+      color: white;
+      border: 2px solid #f5c518;
+      border-radius: 999px;
+      box-shadow: none;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .inc-label::before { display: none; }
+    .you-icon { background: transparent; border: 0; }
+    .you-pin {
+      width: 22px;
+      height: 22px;
+      margin: 3px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: #0b3a82;
+      border: 3px solid #f5c518;
+      box-shadow: 0 0 0 4px rgba(11, 58, 130, 0.28);
+    }
+    .you-label, .mile-label {
+      border: 0;
+      border-radius: 999px;
+      box-shadow: none;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .you-label { background: #0b3a82; color: white; border: 2px solid #f5c518; }
+    .mile-label { background: #1c1915; color: white; padding: 1px 6px; }
+    .you-label::before, .mile-label::before { display: none; }
+    .leaflet-popup-content { margin: 10px 12px; font-size: 13px; }
+    .leaflet-popup-content h3 { margin: 0 0 4px; font-size: 15px; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; height: auto; }
+      #map { height: 420px; }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>UA Local 469 open calls</h1>
+      <p id="subtitle">Enter a zip code to sort every open call from closest to furthest.</p>
+    </div>
+    <div class="stats">
+      <div><b id="stat-calls">–</b>open calls</div>
+      <div><b id="stat-sites">–</b>pinned calls</div>
+      <div><b id="stat-off">–</b>not pinned</div>
+    </div>
+  </header>
+  <p class="note">
+    Journeyman scale on these calls is <b>$53.85/hour</b>. Welder calls are posted at <b>$55.85</b>.
+    A gold incentive is extra money written on that call, added on top of the posted rate.
+    The public board’s Bel-Aire Shop $10/hour attendance note is not attached to any open call.
+    Intel and TSMC had no extra per diem on the public board, and these calls do not add one.
+    <span id="asof">Open calls load with the page.</span>
+    The list refreshes every day at 5:05pm Arizona time. Distance is from the center of the zip you enter, not a street address.
+  </p>
+  <form id="zip-form" class="zipbar">
+    <label for="zip">Your zip code</label>
+    <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="85335" aria-describedby="zip-status" />
+    <button type="submit">Sort from this zip</button>
+    <span id="zip-status"></span>
+  </form>
+  <div class="layout">
+    <aside>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search site, contractor, class, or call number" />
+      </div>
+      <div id="list"></div>
+    </aside>
+    <div class="map-col">
+      <div id="map"></div>
+      <div id="chart-wrap">
+        <h2>Pay by distance</h2>
+        <p id="chart-note">Each dot is one pinned call. Gold dots have a pay incentive written on the call.</p>
+        <svg id="chart" role="img" aria-label="Calls plotted by miles and hourly pay"></svg>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="jobs.js"></script>
+  <script>
+    const money = (n) => "$" + Number(n).toFixed(2);
+    const slots = (j) => Math.max(0, j.openSlots);
+    const milesText = (n) => n.toFixed(1) + " mi";
+    const ZIP_KEY = "local469-zip";
+    let home = null;
+    let map = null;
+    let youMarker = null;
+    let markers = new Map();
+    let pinned = [];
+    let unmatched = [];
+    let jobs = [];
+
+    function milesBetween(lat1, lng1, lat2, lng2) {
+      const toRad = (d) => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2
+        + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 3958.7613 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function splitJobs(jobs) {
+      const pinned = [];
+      const unmatched = [];
+      for (const job of jobs) {
+        if (!job.mapped || job.lat == null) {
+          job.miles = null;
+          unmatched.push(job);
+          continue;
+        }
+        job.miles = home ? milesBetween(home.lat, home.lng, job.lat, job.lng) : null;
+        pinned.push(job);
+      }
+      pinned.sort((a, b) => {
+        if (home) return a.miles - b.miles || b.totalHourly - a.totalHourly || a.id.localeCompare(b.id);
+        return b.totalHourly - a.totalHourly || a.id.localeCompare(b.id);
+      });
+      unmatched.sort((a, b) => a.id.localeCompare(b.id));
+      return { pinned, unmatched };
+    }
+
+    function siteKey(job) {
+      return (job.address + "|" + job.city).toLowerCase();
+    }
+
+    function addonLabel(amount) {
+      return "+$" + (amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2));
+    }
+
+    function callHtml(j) {
+      const extra = j.incentivePerHour > 0
+        ? `<span class="chip gold">+${money(j.incentivePerHour)}/hr incentive</span>`
+        : "";
+      const above = j.pay > j.scale
+        ? `<span class="chip blue">${money(j.pay - j.scale)} above scale in the posted rate</span>`
+        : "";
+      const incentive = j.incentivePerHour > 0
+        ? `incentive ${addonLabel(j.incentivePerHour)}/hr`
+        : "incentive none";
+      return `
+        <article class="call${j.incentivePerHour > 0 ? " inc" : ""}" id="call-${j.id}" data-key="${siteKey(j)}">
+          <h3>#${j.id} ${j.jobClass}</h3>
+          <div class="meta">${j.employer} · ${j.site}${j.city ? " · " + j.city : ""}</div>
+          <div class="payline"><strong>${money(j.totalHourly)}/hr total</strong>
+            · base ${money(j.pay)} · ${incentive}${j.miles == null ? "" : " · " + milesText(j.miles)}</div>
+          <div>${extra}${above}
+            <span class="chip">${slots(j)} open of ${j.requested}</span>
+            <span class="chip">${j.shift} · report ${j.reportTime || "—"}</span>
+            <span class="chip">${j.schedule}</span>
+            <span class="chip">Start ${j.startDate}</span>
+            ${j.drugFree ? '<span class="chip">Drug free</span>' : ""}
+          </div>
+          <p class="qual">${j.qualifications || "No qualifications written on the call."}</p>
+          ${j.incentiveNote ? `<p class="qual">${j.incentiveNote}</p>` : ""}
+          ${j.reportInstructions ? `<p class="meta">Report: ${j.reportInstructions}</p>` : ""}
+        </article>`;
+    }
+
+    function popupHtml(site) {
+      const lines = site.jobs.map((j) => {
+        const inc = j.incentivePerHour > 0 ? ` · incentive ${addonLabel(j.incentivePerHour)}` : " · no incentive";
+        return `<div><b>#${j.id} ${j.jobClass}</b> · base ${money(j.pay)}${inc} · total ${money(j.totalHourly)}/hr<br>${j.employer}</div>`;
+      }).join("<hr style='border:0;border-top:1px solid #eee;margin:6px 0'>");
+      const from = site.miles == null ? "Enter a zip to measure distance" : milesText(site.miles) + " from " + home.label;
+      return `<h3>${site.title}</h3><div>${from}</div><div>${site.address}</div><div style="margin-top:8px">${lines}</div>`;
+    }
+
+    function drawChart(rows) {
+      const svg = document.getElementById("chart");
+      const note = document.getElementById("chart-note");
+      const width = svg.clientWidth || 420;
+      const height = 132;
+      const pad = { l: 36, r: 8, t: 8, b: 22 };
+      if (!home) {
+        note.textContent = "Enter a zip code to plot pay against distance. Gold dots are calls with an incentive.";
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.innerHTML = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" font-size="13" fill="#5c564c">Waiting for a zip code</text>`;
+        return;
+      }
+      note.textContent = "Each dot is one pinned call from " + home.label + ". Gold dots have a pay incentive written on the call.";
+      const maxMi = Math.max(20, ...rows.map((j) => j.miles));
+      const maxPay = Math.max(70, ...rows.map((j) => j.totalHourly));
+      const x = (mi) => pad.l + (mi / maxMi) * (width - pad.l - pad.r);
+      const y = (pay) => pad.t + (1 - pay / maxPay) * (height - pad.t - pad.b);
+      const dots = rows.map((j) => {
+        const gold = j.incentivePerHour > 0;
+        return `<circle cx="${x(j.miles).toFixed(1)}" cy="${y(j.totalHourly).toFixed(1)}" r="${gold ? 5 : 3.5}" fill="${gold ? "#b45309" : "#1f6b45"}" stroke="${gold ? "#f5c518" : "#1c1915"}" stroke-width="1"><title>#${j.id} ${milesText(j.miles)} ${gold ? addonLabel(j.incentivePerHour) : "no incentive"} ${money(j.totalHourly)}</title></circle>`;
+      }).join("");
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = `
+        <line x1="${pad.l}" y1="${height - pad.b}" x2="${width - pad.r}" y2="${height - pad.b}" stroke="#d5cbbd"/>
+        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${height - pad.b}" stroke="#d5cbbd"/>
+        <text x="${pad.l}" y="${height - 6}" font-size="10" fill="#5c564c">0 mi</text>
+        <text x="${width - pad.r}" y="${height - 6}" font-size="10" fill="#5c564c" text-anchor="end">${Math.round(maxMi)} mi</text>
+        <text x="4" y="${pad.t + 8}" font-size="10" fill="#5c564c">$/hr</text>
+        ${dots}`;
+    }
+
+    function render(filter) {
+      const list = document.getElementById("list");
+      const q = filter.trim().toLowerCase();
+      const match = (j) => !q || [j.id, j.site, j.employer, j.jobClass, j.city, j.address, j.qualifications].join(" ").toLowerCase().includes(q);
+      const visible = pinned.filter(match);
+      const visibleOff = unmatched.filter(match);
+      const empty = home
+        ? "No pinned calls match."
+        : "No pinned calls match. Enter a zip code to sort them from closest to furthest.";
+      list.innerHTML = `<section class="group"><article class="place">
+          ${visible.map(callHtml).join("") || "<p class='meta' style='padding:12px'>" + empty + "</p>"}
+        </article></section>` + (visibleOff.length ? `
+          <p class="unmatched-label">Not on the map — no confirmed jobsite, so no miles</p>
+          <section class="group"><article class="place">
+            ${visibleOff.map((j) => callHtml(j) + `<p class="meta">${j.unmatchedReason} ${j.fullAddress || ""}</p>`).join("")}
+          </article></section>` : "");
+      list.querySelectorAll(".call[data-key]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const marker = markers.get(el.dataset.key);
+          if (!marker) return;
+          map.setView(marker.getLatLng(), 13);
+          marker.openPopup();
+        });
+      });
+    }
+
+    function drawSites() {
+      markers.forEach((marker) => map.removeLayer(marker));
+      markers = new Map();
+      if (youMarker) {
+        map.removeLayer(youMarker);
+        youMarker = null;
+      }
+      const sites = new Map();
+      for (const job of pinned) {
+        const key = siteKey(job);
+        if (!sites.has(key)) {
+          sites.set(key, {
+            key,
+            lat: job.lat,
+            lng: job.lng,
+            miles: job.miles,
+            address: job.fullAddress || job.address,
+            title: job.site + (job.city ? " — " + job.city : ""),
+            jobs: [],
+          });
+        }
+        const site = sites.get(key);
+        site.jobs.push(job);
+        if (job.miles != null && (site.miles == null || job.miles < site.miles)) site.miles = job.miles;
+      }
+      for (const site of sites.values()) {
+        const addons = [...new Set(site.jobs.filter((j) => j.incentivePerHour > 0).map((j) => addonLabel(j.incentivePerHour)))]
+          .sort((a, b) => parseFloat(a.slice(2)) - parseFloat(b.slice(2)));
+        const hasIncentive = addons.length > 0;
+        const marker = L.circleMarker([site.lat, site.lng], {
+          radius: hasIncentive ? 11 : 8,
+          color: hasIncentive ? "#f5c518" : "#1c1915",
+          weight: hasIncentive ? 3 : 1,
+          fillColor: hasIncentive ? "#b45309" : "#1f6b45",
+          fillOpacity: 0.95,
+        }).addTo(map);
+        marker.bindPopup(popupHtml(site));
+        const tip = hasIncentive ? addons.join(" ") : (site.miles == null ? "" : milesText(site.miles));
+        if (tip) {
+          marker.bindTooltip(tip, {
+            permanent: true,
+            direction: "top",
+            className: hasIncentive ? "inc-label" : "mile-label",
+            offset: [0, -8],
+          });
+        }
+        markers.set(site.key, marker);
+      }
+      if (home) {
+        youMarker = L.marker([home.lat, home.lng], {
+          title: home.label,
+          zIndexOffset: 1000,
+          icon: L.divIcon({
+            className: "you-icon",
+            html: '<div class="you-pin"></div>',
+            iconSize: [28, 28],
+            iconAnchor: [14, 28],
+          }),
+        }).addTo(map);
+        youMarker.bindTooltip(home.label, {
+          permanent: true,
+          direction: "right",
+          className: "you-label",
+          offset: [8, -10],
+        });
+        youMarker.bindPopup("<b>" + home.label + "</b><br>Center of this zip code. Each person who opens the page can enter their own.");
+        const nearby = [...sites.values()].filter((s) => s.miles != null && s.miles <= 25);
+        const fitSites = nearby.length ? nearby : [...sites.values()].slice(0, 8);
+        map.fitBounds([[home.lat, home.lng], ...fitSites.map((s) => [s.lat, s.lng])], { padding: [36, 36] });
+      } else {
+        const points = [...sites.values()].map((s) => [s.lat, s.lng]);
+        if (points.length) map.fitBounds(points, { padding: [36, 36] });
+      }
+    }
+
+    function applyZip(next) {
+      home = next;
+      const split = splitJobs(jobs);
+      pinned = split.pinned;
+      unmatched = split.unmatched;
+      document.getElementById("subtitle").textContent = "Every open call, closest to " + home.label + " first.";
+      const status = document.getElementById("zip-status");
+      status.className = "";
+      status.textContent = "Sorting from the center of " + home.label + ".";
+      drawSites();
+      drawChart(pinned);
+      render(document.getElementById("q").value);
+    }
+
+    async function lookupZip(zip) {
+      const res = await fetch("https://api.zippopotam.us/us/" + zip);
+      if (!res.ok) throw new Error("missing");
+      const data = await res.json();
+      const place = data.places && data.places[0];
+      if (!place) throw new Error("missing");
+      return {
+        lat: Number(place.latitude),
+        lng: Number(place.longitude),
+        zip,
+        label: place["place name"] + ", " + place["state abbreviation"] + " " + zip,
+      };
+    }
+
+    async function useZip(zip, remember) {
+      const status = document.getElementById("zip-status");
+      if (!/^\d{5}$/.test(zip)) {
+        status.className = "error";
+        status.textContent = "Enter a 5-digit US zip code.";
+        return;
+      }
+      status.className = "";
+      status.textContent = "Looking up " + zip + "…";
+      try {
+        const next = await lookupZip(zip);
+        if (remember) localStorage.setItem(ZIP_KEY, zip);
+        applyZip(next);
+      } catch (err) {
+        status.className = "error";
+        status.textContent = "No city found for " + zip + ".";
+      }
+    }
+
+    async function main() {
+      const data = window.JOB_DATA || await (await fetch("jobs.json")).json();
+      jobs = data.jobs;
+      const split = splitJobs(jobs);
+      pinned = split.pinned;
+      unmatched = split.unmatched;
+      const captured = data.captured ? "Open calls as of " + data.captured + "." : "";
+      document.getElementById("asof").textContent = captured;
+      document.getElementById("stat-calls").textContent = jobs.length;
+      document.getElementById("stat-sites").textContent = pinned.length;
+      document.getElementById("stat-off").textContent = unmatched.length;
+
+      map = L.map("map", { scrollWheelZoom: true }).setView([33.45, -112.07], 8);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "&copy; OpenStreetMap",
+      }).addTo(map);
+      drawSites();
+      drawChart(pinned);
+      render("");
+      document.getElementById("q").addEventListener("input", (e) => render(e.target.value));
+      document.getElementById("zip-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        useZip(document.getElementById("zip").value.trim(), true);
+      });
+      const saved = localStorage.getItem(ZIP_KEY);
+      if (saved && /^\d{5}$/.test(saved)) {
+        document.getElementById("zip").value = saved;
+        useZip(saved, false);
+      }
+    }
+    main().catch((err) => {
+      document.getElementById("list").textContent = "Could not load jobs.json. Open this page from the local server.";
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

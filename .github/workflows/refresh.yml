@@ -1,0 +1,35 @@
+name: Refresh open calls
+
+on:
+  schedule:
+    # 00:05 UTC is 5:05pm in Arizona (MST, no daylight saving).
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull today's calls
+        env:
+          DISPATCH_USER: ${{ secrets.DISPATCH_USER }}
+          DISPATCH_PASSWORD: ${{ secrets.DISPATCH_PASSWORD }}
+        run: python refresh.py
+      - name: Publish the updated list
+        run: |
+          git config user.name "local469-calls"
+          git config user.email "actions@github.com"
+          git add jobs.json jobs.js
+          if git diff --cached --quiet; then
+            echo "No change in the open calls."
+            exit 0
+          fi
+          git commit -m "Update open calls"
+          git push
