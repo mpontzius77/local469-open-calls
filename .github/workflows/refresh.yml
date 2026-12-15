@@ -21,7 +21,12 @@ jobs:
         env:
           DISPATCH_USER: ${{ secrets.DISPATCH_USER }}
           DISPATCH_PASSWORD: ${{ secrets.DISPATCH_PASSWORD }}
-        run: python refresh.py
+        run: |
+          if [ -z "$DISPATCH_USER" ] || [ -z "$DISPATCH_PASSWORD" ]; then
+            echo "Dispatch login is not stored on GitHub yet. This computer's 5pm task will publish instead."
+            exit 0
+          fi
+          python refresh.py
       - name: Publish the updated list
         run: |
           git config user.name "local469-calls"
