@@ -295,7 +295,7 @@
   <div class="certbox">
     <div>
       <label class="field" for="certs">Certifications you have</label>
-      <p>Click every certification you hold. A call stays on the list only when you have each certification it requires. Calls that name none stay on the list. Leave the box blank to see every call.</p>
+      <p>Click every certification you hold. A call stays on the list when you hold each certification it requires. Calls that name none stay on the list, and an extra card never hides a simpler call. Leave the box blank to see every call. OSHA 30 covers an OSHA 10 requirement. “OSHA 10 or 30” is one requirement, met by either card.</p>
     </div>
     <select id="certs" multiple size="8" aria-label="Certifications you have"></select>
   </div>
@@ -393,8 +393,11 @@
       return "+$" + (amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2));
     }
 
-    function jobCerts(job) {
-      const text = job.qualifications || "";
+    function oshaAlternativePattern() {
+      return /osha\s*-?\s*10\s*(?:,\s*)?(?:\/|\bor\b)\s*(?:osha\s*-?\s*)?30|osha\s*-?\s*30\s*(?:,\s*)?(?:\/|\bor\b)\s*(?:osha\s*-?\s*)?10/gi;
+    }
+
+    function certIdsIn(text) {
       const found = new Set();
       for (const cert of CERTS) {
         if (cert.test.test(text)) found.add(cert.id);
@@ -412,22 +415,34 @@
         });
       }
       if (/UA-1\b[^.\n]{0,30}\b21\b/.test(text)) found.add("ua21");
-      return CERTS.filter((cert) => found.has(cert.id));
+      return found;
     }
 
     function certGroups(job) {
       const text = job.qualifications || "";
-      const ids = new Set(jobCerts(job).map((cert) => cert.id));
+      const alternative = oshaAlternativePattern().test(text);
+      const ids = certIdsIn(alternative ? text.replace(oshaAlternativePattern(), " ") : text);
       const groups = [];
-      if (ids.has("osha10") && ids.has("osha30") && /osha\s*10\s*or\s*(?:osha\s*)?30/i.test(text)) {
-        groups.push(["osha10", "osha30"]);
-        ids.delete("osha10");
-        ids.delete("osha30");
-      }
       for (const cert of CERTS) {
+        if (cert.id === "osha30" && alternative) continue;
+        if (cert.id === "osha10" && alternative) {
+          groups.push(["osha10", "osha30"]);
+          if (ids.has("osha10")) groups.push(["osha10"]);
+          if (ids.has("osha30")) groups.push(["osha30"]);
+          continue;
+        }
         if (ids.has(cert.id)) groups.push([cert.id]);
       }
       return groups;
+    }
+
+    function heldCovers(held, certId) {
+      if (held.has(certId)) return true;
+      return certId === "osha10" && held.has("osha30");
+    }
+
+    function requiredCertPhrase(job) {
+      return certGroups(job).map((group) => group.map((id) => CERTS.find((cert) => cert.id === id).label).join(" or ")).join(", ");
     }
 
     function isRemote(job) {
@@ -449,16 +464,14 @@
       const blob = [job.id, job.site, job.employer, job.jobClass, job.city, job.address, job.qualifications].join(" ").toLowerCase();
       if (q && !blob.includes(q)) return false;
       const held = heldCerts();
-      if (held.size && !certGroups(job).every((group) => group.some((id) => held.has(id)))) return false;
+      if (held.size && !certGroups(job).every((group) => group.some((id) => heldCovers(held, id)))) return false;
       if (home && job.miles != null && job.miles > maxMiles()) return false;
       return true;
     }
 
     function callHtml(job) {
-      const required = jobCerts(job);
-      const certs = required.length
-        ? `<span class="chip">Requires ${required.map((cert) => cert.label).join(", ")}</span>`
-        : "";
+      const phrase = requiredCertPhrase(job);
+      const certs = phrase ? `<span class="chip">Requires ${phrase}</span>` : "";
       const extra = job.incentivePerHour > 0
         ? `<span class="chip gold">${addonLabel(job.incentivePerHour)}/hr</span>`
         : "";
@@ -483,7 +496,7 @@
           <button type="button" class="on" data-id="${job.id}">#${job.id}</button>
           ${siblings.map((other) => `<button type="button" data-id="${other.id}">#${other.id} ${other.jobClass}</button>`).join("")}
         </div>` : "";
-      const certs = jobCerts(job).map((cert) => cert.label).join(", ") || "None named on the call";
+      const certs = requiredCertPhrase(job) || "None named on the call";
       return `
         <div class="detail-top">
           <div>
