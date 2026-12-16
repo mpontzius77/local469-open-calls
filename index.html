@@ -18,10 +18,8 @@
       --card: #fffdf8;
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    html, body { margin: 0; }
     body {
-      display: flex;
-      flex-direction: column;
       font-family: "Segoe UI", Candara, sans-serif;
       color: var(--ink);
       background: var(--paper);
@@ -152,14 +150,9 @@
       border-color: var(--navy);
       color: white;
     }
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(320px, 42%) 1fr;
-      flex: 1;
-      min-height: 0;
-    }
-    .map-col { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-    #map { flex: 1; min-height: 280px; background: #d5e0ea; }
+    .layout { display: block; }
+    .map-frame { position: relative; }
+    #map { height: 440px; background: #d5e0ea; }
     #chart-wrap {
       height: 150px;
       background: white;
@@ -169,11 +162,7 @@
     #chart-wrap h2 { margin: 0 0 2px; font-size: 13px; }
     #chart-wrap p { margin: 0; color: var(--muted); font-size: 12px; }
     #chart { width: 100%; height: 108px; display: block; }
-    aside {
-      overflow: auto;
-      border-right: 1px solid var(--line);
-      background: var(--paper);
-    }
+    aside { background: var(--paper); }
     .toolbar {
       position: sticky;
       top: 0;
@@ -227,7 +216,7 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      bottom: 162px;
+      max-height: calc(100% - 24px);
       width: min(420px, calc(100% - 24px));
       overflow: auto;
       background: white;
@@ -276,13 +265,9 @@
     }
     .you-label { background: var(--navy); color: white; border: 2px solid var(--gold); }
     .mile-label { background: var(--navy); color: white; padding: 1px 6px; }
-    .inc-label { background: var(--red); color: white; border: 2px solid var(--gold); }
+    .inc-label { background: var(--gold); color: #3d2a00; border: 2px solid #8a5a00; }
     .you-label::before, .mile-label::before, .inc-label::before { display: none; }
     @media (max-width: 900px) {
-      html, body { height: auto; }
-      body { display: block; }
-      .layout { display: block; min-height: 0; }
-      aside { overflow: visible; border-right: 0; }
       #map { height: 320px; }
       header.brand { flex-direction: column; align-items: stretch; padding: 12px 16px; }
       .brand-mark { align-items: center; }
@@ -353,6 +338,15 @@
     </div>
   </details>
   <div class="layout">
+    <div class="map-frame">
+      <div id="map"></div>
+      <section id="detail" class="detail" hidden></section>
+    </div>
+    <div id="chart-wrap">
+      <h2>Pay by distance</h2>
+      <p id="chart-note">Gold dots have a pay incentive written on the call.</p>
+      <svg id="chart" role="img" aria-label="Calls plotted by miles and hourly pay"></svg>
+    </div>
     <aside>
       <div class="toolbar">
         <input id="q" type="search" placeholder="Search site, contractor, class, or call number" />
@@ -360,15 +354,6 @@
       </div>
       <div id="list"></div>
     </aside>
-    <div class="map-col">
-      <div id="map"></div>
-      <section id="detail" class="detail" hidden></section>
-      <div id="chart-wrap">
-        <h2>Pay by distance</h2>
-        <p id="chart-note">Gold dots have a pay incentive written on the call.</p>
-        <svg id="chart" role="img" aria-label="Calls plotted by miles and hourly pay"></svg>
-      </div>
-    </div>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="jobs.js"></script>
@@ -540,8 +525,7 @@
         <article class="call${job.incentivePerHour > 0 ? " inc" : ""}${job.id === selectedId ? " on" : ""}" data-id="${job.id}" data-key="${siteKey(job)}">
           <h3>#${job.id} ${job.jobClass}</h3>
           <div class="meta">${job.employer} · ${job.site}${job.city ? " · " + job.city : ""}</div>
-          <div class="payline"><strong>${money(job.totalHourly)}/hr</strong>
-            ${job.miles == null ? "" : " · " + milesText(job.miles)}</div>
+          <div class="payline">${job.miles == null ? "" : "<strong>" + milesText(job.miles) + "</strong> · "}<strong>${money(job.totalHourly)}/hr</strong></div>
           <div>${extra}${certs}<span class="chip">${job.shift} · ${job.reportTime || "time not listed"}</span></div>
         </article>`;
     }
@@ -646,7 +630,7 @@
       const y = (pay) => pad.t + (1 - pay / maxPay) * (height - pad.t - pad.b);
       const dots = plotted.map((job) => {
         const gold = job.incentivePerHour > 0;
-        return `<circle cx="${x(job.miles).toFixed(1)}" cy="${y(job.totalHourly).toFixed(1)}" r="${gold ? 5 : 3.5}" fill="${gold ? "#c41230" : "#10233f"}" stroke="${gold ? "#e0b33a" : "#10233f"}" stroke-width="1"><title>#${job.id} ${milesText(job.miles)} ${money(job.totalHourly)}</title></circle>`;
+        return `<circle cx="${x(job.miles).toFixed(1)}" cy="${y(job.totalHourly).toFixed(1)}" r="${gold ? 5.5 : 3.5}" fill="${gold ? "#e0b33a" : "#10233f"}" stroke="${gold ? "#8a5a00" : "#10233f"}" stroke-width="1"><title>#${job.id} ${milesText(job.miles)} ${money(job.totalHourly)}</title></circle>`;
       }).join("");
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
       svg.innerHTML = `
@@ -674,7 +658,8 @@
         </section>
         ${fold("Remote jobs", remote, true)}
         ${fold("Address not on the map", unresolved, true)}`;
-      document.getElementById("showing").textContent = visible.length + " on the map" + (remote.length ? " · " + remote.length + " remote" : "");
+      const order = home ? "Closest to " + home.label + " first. " : "Enter a zip to sort by miles. ";
+      document.getElementById("showing").textContent = order + visible.length + " calls" + (remote.length ? " · " + remote.length + " remote" : "");
       list.querySelectorAll(".call").forEach((el) => {
         el.addEventListener("click", () => openJob(el.dataset.id));
       });
@@ -702,9 +687,9 @@
         const addons = [...new Set(site.jobs.filter((job) => job.incentivePerHour > 0).map((job) => addonLabel(job.incentivePerHour)))];
         const marker = L.circleMarker([site.lat, site.lng], {
           radius: hasIncentive ? 11 : 8,
-          color: hasIncentive ? "#e0b33a" : "#10233f",
-          weight: hasIncentive ? 3 : 1,
-          fillColor: hasIncentive ? "#c41230" : "#10233f",
+          color: hasIncentive ? "#8a5a00" : "#10233f",
+          weight: hasIncentive ? 2 : 1,
+          fillColor: hasIncentive ? "#e0b33a" : "#10233f",
           fillOpacity: 0.95,
         }).addTo(map);
         marker.on("click", () => openJob(site.jobs[0].id));
@@ -819,6 +804,7 @@
         attribution: "&copy; OpenStreetMap",
       }).addTo(map);
       refresh();
+      setTimeout(() => map.invalidateSize(), 0);
       document.getElementById("q").addEventListener("input", refresh);
       document.getElementById("miles").addEventListener("change", refresh);
       document.getElementById("zip-form").addEventListener("submit", (event) => {
