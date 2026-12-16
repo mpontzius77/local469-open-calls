@@ -88,6 +88,7 @@
       border-radius: 8px;
       padding: 9px 12px;
       font: inherit;
+      font-size: 16px;
     }
     .zipbar input { width: 7.2rem; letter-spacing: 0.04em; }
     .zipbar button, .ghost {
@@ -104,24 +105,52 @@
     .ghost { background: var(--navy); }
     #zip-status { color: var(--muted); font-size: 13px; }
     #zip-status.error { color: var(--red); font-weight: 650; }
-    .certbox {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      align-items: flex-start;
-      padding: 10px 22px 12px;
+    .filter-drop {
       background: white;
       border-bottom: 1px solid var(--line);
     }
-    .certbox p { margin: 2px 0 0; max-width: 34rem; color: var(--muted); font-size: 13px; line-height: 1.4; }
-    #certs {
-      min-width: 16rem;
-      height: 11rem;
-      font: inherit;
+    .filter-drop summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 22px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 750;
+    }
+    .filter-drop summary::-webkit-details-marker { display: none; }
+    .filter-drop summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--navy);
+      border-bottom: 2px solid var(--navy);
+      transform: rotate(45deg);
+      flex: none;
+    }
+    .filter-drop[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    #cert-count { color: var(--muted); font-weight: 600; font-size: 13px; text-align: right; }
+    .cert-panel { padding: 0 22px 14px; }
+    .cert-panel p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    #certs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cert-toggle {
+      min-height: 44px;
+      padding: 8px 14px;
       border: 1px solid #d7c6b2;
-      border-radius: 8px;
-      background: white;
-      padding: 4px;
+      border-radius: 999px;
+      background: #f7f1e8;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .cert-toggle[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
     }
     .layout {
       display: grid;
@@ -250,10 +279,31 @@
     .inc-label { background: var(--red); color: white; border: 2px solid var(--gold); }
     .you-label::before, .mile-label::before, .inc-label::before { display: none; }
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; height: auto; }
-      #map { height: 380px; }
-      header.brand, .stats { flex-direction: column; align-items: flex-start; text-align: left; }
-      .detail { position: static; width: auto; bottom: auto; margin: 8px; }
+      html, body { height: auto; }
+      body { display: block; }
+      .layout { display: block; min-height: 0; }
+      aside { overflow: visible; border-right: 0; }
+      #map { height: 320px; }
+      header.brand { flex-direction: column; align-items: stretch; padding: 12px 16px; }
+      .brand-mark { align-items: center; }
+      .stats { flex-direction: row; justify-content: flex-start; gap: 18px; text-align: left; }
+      .seal { width: 48px; height: 48px; font-size: 14px; }
+      header h1 { font-size: 20px; }
+      .trades { letter-spacing: 0.04em; }
+      .note, .zipbar, .filter-drop summary, .cert-panel { padding-left: 16px; padding-right: 16px; }
+      .zipbar button, #miles, #zip { min-height: 44px; }
+      #cert-count { max-width: 46%; }
+      .detail {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 78vh;
+        margin: 0;
+        border-radius: 16px 16px 0 0;
+      }
     }
   </style>
 </head>
@@ -292,13 +342,16 @@
     </select>
     <span id="zip-status"></span>
   </form>
-  <div class="certbox">
-    <div>
-      <label class="field" for="certs">Certifications you have</label>
-      <p>Click every certification you hold. A call stays on the list when you hold each certification it requires. Calls that name none stay on the list, and an extra card never hides a simpler call. Leave the box blank to see every call. OSHA 30 covers an OSHA 10 requirement. “OSHA 10 or 30” is one requirement, met by either card.</p>
+  <details class="filter-drop" id="cert-drop">
+    <summary>
+      <span>Certifications you have</span>
+      <span id="cert-count">All calls</span>
+    </summary>
+    <div class="cert-panel">
+      <p>Open this when you want to match calls to the cards you hold. A call stays up when you have every certification it requires. Calls with no certification stay up, and an extra card never hides a simpler call. OSHA 30 covers OSHA 10.</p>
+      <div id="certs"></div>
     </div>
-    <select id="certs" multiple size="8" aria-label="Certifications you have"></select>
-  </div>
+  </details>
   <div class="layout">
     <aside>
       <div class="toolbar">
@@ -451,7 +504,15 @@
     }
 
     function heldCerts() {
-      return new Set([...document.getElementById("certs").selectedOptions].map((option) => option.value));
+      return new Set([...document.querySelectorAll("#certs .cert-toggle[aria-pressed='true']")].map((button) => button.dataset.cert));
+    }
+
+    function updateCertSummary() {
+      const held = [...heldCerts()];
+      const count = document.getElementById("cert-count");
+      count.textContent = held.length
+        ? held.map((id) => CERTS.find((cert) => cert.id === id).label).join(", ")
+        : "All calls";
     }
 
     function maxMiles() {
@@ -680,6 +741,7 @@
     }
 
     function refresh() {
+      updateCertSummary();
       drawSites();
       drawChart(pinned.filter(passes));
       render();
@@ -742,17 +804,13 @@
       document.getElementById("stat-sites").textContent = pinned.length;
       document.getElementById("stat-off").textContent = unmatched.filter(isRemote).length;
       const certSelect = document.getElementById("certs");
-      for (const cert of CERTS) {
-        const option = document.createElement("option");
-        option.value = cert.id;
-        option.textContent = cert.label;
-        certSelect.appendChild(option);
-      }
-      certSelect.addEventListener("mousedown", (event) => {
-        if (event.target.tagName !== "OPTION") return;
-        event.preventDefault();
-        event.target.selected = !event.target.selected;
-        certSelect.focus();
+      certSelect.innerHTML = CERTS.map((cert) =>
+        `<button type="button" class="cert-toggle" data-cert="${cert.id}" aria-pressed="false">${cert.label}</button>`
+      ).join("");
+      certSelect.addEventListener("click", (event) => {
+        const button = event.target.closest(".cert-toggle");
+        if (!button) return;
+        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "true" ? "false" : "true");
         refresh();
       });
       map = L.map("map", { scrollWheelZoom: true }).setView([33.45, -112.07], 8);
@@ -763,7 +821,6 @@
       refresh();
       document.getElementById("q").addEventListener("input", refresh);
       document.getElementById("miles").addEventListener("change", refresh);
-      document.getElementById("certs").addEventListener("change", refresh);
       document.getElementById("zip-form").addEventListener("submit", (event) => {
         event.preventDefault();
         useZip(document.getElementById("zip").value.trim(), true);
