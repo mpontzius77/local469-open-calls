@@ -104,19 +104,25 @@
     .ghost { background: var(--navy); }
     #zip-status { color: var(--muted); font-size: 13px; }
     #zip-status.error { color: var(--red); font-weight: 650; }
-    .certs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .certs label {
-      display: inline-flex;
-      gap: 5px;
-      align-items: center;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: #f3ebe1;
-      font-size: 12px;
-      font-weight: 650;
-      cursor: pointer;
+    .certbox {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-start;
+      padding: 10px 22px 12px;
+      background: white;
+      border-bottom: 1px solid var(--line);
     }
-    .certs label:has(input:checked) { background: var(--navy); color: white; }
+    .certbox p { margin: 2px 0 0; max-width: 34rem; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    #certs {
+      min-width: 16rem;
+      height: 11rem;
+      font: inherit;
+      border: 1px solid #d7c6b2;
+      border-radius: 8px;
+      background: white;
+      padding: 4px;
+    }
     .layout {
       display: grid;
       grid-template-columns: minmax(320px, 42%) 1fr;
@@ -286,9 +292,12 @@
     </select>
     <span id="zip-status"></span>
   </form>
-  <div class="filters">
-    <span class="field">Certifications on the call</span>
-    <div class="certs" id="certs"></div>
+  <div class="certbox">
+    <div>
+      <label class="field" for="certs">Certifications you have</label>
+      <p>Click every certification you hold. A call stays on the list only when you have each certification it requires. Calls that name none stay on the list. Leave the box blank to see every call.</p>
+    </div>
+    <select id="certs" multiple size="8" aria-label="Certifications you have"></select>
   </div>
   <div class="layout">
     <aside>
@@ -324,13 +333,20 @@
       { id: "pvc", label: "PVC", test: /\bPVC\b/ },
       { id: "rigging", label: "Rigging", test: /rigg/i },
       { id: "ammonia", label: "Ammonia", test: /ammonia/i },
+      { id: "tube", label: "Tube bending", test: /tube\s*bend/i },
       { id: "ua1", label: "UA-1", test: /UA-1\b/ },
       { id: "ua15", label: "UA-15", test: /UA-15\b/ },
       { id: "ua18", label: "UA-18", test: /UA-18/ },
       { id: "ua21", label: "UA-21", test: /UA-21\b/ },
+      { id: "ua35", label: "UA-35", test: /UA-35\b/ },
       { id: "ua41", label: "UA-41", test: /UA-41\b/ },
+      { id: "ua51", label: "UA-51", test: /UA-51\b/ },
+      { id: "ua63", label: "UA-63", test: /UA-63\b/ },
       { id: "ua79", label: "UA-79", test: /UA-79\b/ },
+      { id: "b2", label: "B-2", test: /\bB-2\b/ },
+      { id: "ss1", label: "SS1", test: /\bSS1\b/i },
     ];
+    const UA_NUMBERS = { "1": "ua1", "15": "ua15", "18": "ua18", "21": "ua21", "35": "ua35", "41": "ua41", "51": "ua51", "63": "ua63", "79": "ua79" };
     let home = null;
     let map = null;
     let youMarker = null;
@@ -379,7 +395,39 @@
 
     function jobCerts(job) {
       const text = job.qualifications || "";
-      return CERTS.filter((cert) => cert.test.test(text));
+      const found = new Set();
+      for (const cert of CERTS) {
+        if (cert.test.test(text)) found.add(cert.id);
+      }
+      const lists = text.matchAll(/UA-\d+[A-Z]?\s*(?:,\s*(?:\d+[A-Z]?|B-2|SS1))+/gi);
+      for (const match of lists) {
+        match[0].split(/\s*,\s*/).forEach((bit, index) => {
+          const token = bit.toUpperCase().replace(/\s+/g, "");
+          if (token === "B-2") found.add("b2");
+          else if (token === "SS1") found.add("ss1");
+          else {
+            const num = (index === 0 ? token : "UA-" + token).match(/^UA-(\d+)/);
+            if (num && UA_NUMBERS[num[1]]) found.add(UA_NUMBERS[num[1]]);
+          }
+        });
+      }
+      if (/UA-1\b[^.\n]{0,30}\b21\b/.test(text)) found.add("ua21");
+      return CERTS.filter((cert) => found.has(cert.id));
+    }
+
+    function certGroups(job) {
+      const text = job.qualifications || "";
+      const ids = new Set(jobCerts(job).map((cert) => cert.id));
+      const groups = [];
+      if (ids.has("osha10") && ids.has("osha30") && /osha\s*10\s*or\s*(?:osha\s*)?30/i.test(text)) {
+        groups.push(["osha10", "osha30"]);
+        ids.delete("osha10");
+        ids.delete("osha30");
+      }
+      for (const cert of CERTS) {
+        if (ids.has(cert.id)) groups.push([cert.id]);
+      }
+      return groups;
     }
 
     function isRemote(job) {
@@ -387,8 +435,8 @@
       return /remote|work from home|employee residence/i.test(text);
     }
 
-    function selectedCerts() {
-      return [...document.querySelectorAll("#certs input:checked")].map((el) => el.value);
+    function heldCerts() {
+      return new Set([...document.getElementById("certs").selectedOptions].map((option) => option.value));
     }
 
     function maxMiles() {
@@ -400,17 +448,17 @@
       const q = document.getElementById("q").value.trim().toLowerCase();
       const blob = [job.id, job.site, job.employer, job.jobClass, job.city, job.address, job.qualifications].join(" ").toLowerCase();
       if (q && !blob.includes(q)) return false;
-      const wanted = selectedCerts();
-      if (wanted.length) {
-        const have = new Set(jobCerts(job).map((cert) => cert.id));
-        if (!wanted.some((id) => have.has(id))) return false;
-      }
+      const held = heldCerts();
+      if (held.size && !certGroups(job).every((group) => group.some((id) => held.has(id)))) return false;
       if (home && job.miles != null && job.miles > maxMiles()) return false;
       return true;
     }
 
     function callHtml(job) {
-      const certs = jobCerts(job).map((cert) => `<span class="chip">${cert.label}</span>`).join("");
+      const required = jobCerts(job);
+      const certs = required.length
+        ? `<span class="chip">Requires ${required.map((cert) => cert.label).join(", ")}</span>`
+        : "";
       const extra = job.incentivePerHour > 0
         ? `<span class="chip gold">${addonLabel(job.incentivePerHour)}/hr</span>`
         : "";
@@ -463,7 +511,7 @@
           ${row("Start", job.startDate)}
           ${row("Drug free", job.drugFree ? "Yes" : "Not marked")}
           ${row("Foreman", job.foreman)}
-          ${row("Certifications", certs)}
+          ${row("Required certifications", certs)}
         </dl>
         <h3>Qualifications</h3>
         <p>${job.qualifications || "No qualifications written on the call."}</p>
@@ -680,9 +728,20 @@
       document.getElementById("stat-calls").textContent = jobs.length;
       document.getElementById("stat-sites").textContent = pinned.length;
       document.getElementById("stat-off").textContent = unmatched.filter(isRemote).length;
-      document.getElementById("certs").innerHTML = CERTS.map((cert) =>
-        `<label><input type="checkbox" value="${cert.id}" /> ${cert.label}</label>`
-      ).join("");
+      const certSelect = document.getElementById("certs");
+      for (const cert of CERTS) {
+        const option = document.createElement("option");
+        option.value = cert.id;
+        option.textContent = cert.label;
+        certSelect.appendChild(option);
+      }
+      certSelect.addEventListener("mousedown", (event) => {
+        if (event.target.tagName !== "OPTION") return;
+        event.preventDefault();
+        event.target.selected = !event.target.selected;
+        certSelect.focus();
+        refresh();
+      });
       map = L.map("map", { scrollWheelZoom: true }).setView([33.45, -112.07], 8);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
