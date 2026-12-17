@@ -1,5 +1,5 @@
 {
-  "captured": "December 16, 2026, 11:48 AM MST",
+  "captured": "December 16, 2026, 5:05 PM MST",
   "scale": 53.85,
   "jobs": [
     {
@@ -1769,6 +1769,40 @@
       "qualifications": "BTJ Pipefitter. MUST be able to work on ladders (Rated for up to 300lbs), catwalks & in tight spaces. See attachment w/ referral email for drug test instructions.",
       "reportInstructions": "IMMEDIATELY TEXT or CALL 503-756-2000 for instructions. See HMC BOOT POLICY attachment for Harder-specific boot & long sleeve policy.",
       "foreman": "Chad Taylor"
+    },
+    {
+      "id": "23770",
+      "employer": "Charter Mechanical Contractors, Inc.",
+      "jobClass": "Journeyman",
+      "site": "Intel Ocotillo",
+      "reportTo": "Intel Ocotillo",
+      "address": "4500 S. Dobson Rd.",
+      "fullAddress": "4500 S. Dobson Rd., Chandler, AZ 85248",
+      "city": "Chandler",
+      "state": "AZ",
+      "zip": "85248",
+      "lat": 33.241425,
+      "lng": -111.8815474,
+      "mapped": true,
+      "unmatchedReason": "",
+      "pay": 53.85,
+      "scale": 53.85,
+      "incentivePerHour": 0.0,
+      "incentiveNote": "",
+      "totalHourly": 53.85,
+      "requested": 1,
+      "filled": 0,
+      "openSlots": 1,
+      "dispatchType": "List Call",
+      "schedule": "Long Call Dispatch",
+      "shift": "Day",
+      "reportTime": "5:00 AM",
+      "startDate": "12/21/2026",
+      "contract": "",
+      "drugFree": false,
+      "qualifications": "BTJ Any Trade. MUST be willing and able to wear fall protection and work in the overhead rack in a fast paced high tech construction environment. This is a 4x10's hour call. Currently working 5x10's and 6x10's.",
+      "reportInstructions": "Swab Test and Breathalyzer at Orientation. First Day at 5am report to Charter NHO at Shop: 2546 W. Birchwood Circle Mesa, AZ. Second Day at 5am report to the Jobsite. Bring 2 forms of ID. Drivers License, SS, Birth Cert, passport, 1 needs to be pictu",
+      "foreman": "Mike Castaneda"
     }
   ]
 }
