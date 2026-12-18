@@ -37,6 +37,33 @@
       "states": ["nationwide project search, not a state assignment"],
       "file": "ua-research/projects.json",
       "status": "in_progress"
+    },
+    "manpower": {
+      "states": ["UA national manpower board only. Do not research state halls."],
+      "file": "ua-research/manpower.json",
+      "status": "imported",
+      "activeJobs": 38,
+      "note": "Public board lists wages and total compensation. It does not name a local, so jurisdiction is blank."
+    },
+    "toolbox": {
+      "states": ["Union Toolbox and travel-card boards only."],
+      "file": "ua-research/toolbox.json",
+      "status": "in_progress"
+    },
+    "aggregators": {
+      "states": ["Third-party aggregator sites only. Skip ua.org and local hall sites."],
+      "file": "ua-research/aggregators.json",
+      "status": "in_progress"
+    },
+    "verification": {
+      "states": ["reviews every research file; does not collect new states"],
+      "file": "ua-research/verification.json",
+      "status": "in_progress"
+    },
+    "import": {
+      "states": ["imports eligible jobs into ua-jobs.json"],
+      "file": "ua-jobs.json",
+      "status": "in_progress"
     }
   }
 }

@@ -19,22 +19,33 @@ REGIONS = [
     "plains.json",
     "west.json",
     "projects.json",
+    "manpower.json",
+    "toolbox.json",
+    "aggregators.json",
 ]
 
 
 def load(name):
     path = RESEARCH / name
+    empty = {"locals": [], "jobs": [], "unverifiedLeads": [], "sourcesStillNeeded": []}
     if not path.exists():
-        return {"locals": [], "jobs": [], "unverifiedLeads": [], "sourcesStillNeeded": []}
-    return json.loads(path.read_text(encoding="utf-8"))
+        return empty
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        print(f"skipped unreadable {name}")
+        return empty
 
 
 def key(job):
     classes = ",".join(sorted(job.get("classifications") or []))
-    return "|".join(
+    base = "|".join(
         (job.get(field) or "").strip().lower()
         for field in ("contractor", "project", "city", "state")
     ) + "|" + classes
+    if national_posting(job):
+        return base + "|" + (job.get("id") or "")
+    return base
 
 
 def local_469_keys():
@@ -104,7 +115,7 @@ def to_site(job):
         "reportInstructions": job.get("applicationInstructions") or "",
         "foreman": "",
         "nationwide": True,
-        "originatingLocal": str(job.get("originatingLocal") or ""),
+        "originatingLocal": str(job.get("originatingLocal") or ("UA National Manpower" if national_posting(job) else "")),
         "jurisdictionLocal": str(job.get("jurisdictionLocal") or ""),
         "otRate": blank_num(job.get("otRate")),
         "dtRate": blank_num(job.get("dtRate")),
@@ -122,7 +133,12 @@ def to_site(job):
         "lastVerified": job.get("lastVerified") or "",
         "listingStatus": job.get("status") or "",
         "verification": job.get("verification") or "",
+        "listedTotalCompensation": blank_num(job.get("listedTotalCompensation")),
     }
+
+
+def national_posting(job):
+    return any("ua.org/manpower-postings" in (url or "") for url in (job.get("sourceUrls") or []))
 
 
 def eligible(job):
@@ -132,11 +148,12 @@ def eligible(job):
         return False
     if not job.get("sourceUrls"):
         return False
-    if not str(job.get("originatingLocal") or "").strip():
-        return False
-    if not str(job.get("jurisdictionLocal") or "").strip():
-        return False
-    if str(job.get("originatingLocal")) == "469" and str(job.get("state") or "").upper() == "AZ":
+    originating = str(job.get("originatingLocal") or "").strip()
+    jurisdiction = str(job.get("jurisdictionLocal") or "").strip()
+    if not (originating and jurisdiction):
+        if not (national_posting(job) and job.get("verification") == "Officially Verified"):
+            return False
+    if originating == "469" and str(job.get("state") or "").upper() == "AZ":
         return False
     return True
 

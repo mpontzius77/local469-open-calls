@@ -1,0 +1,69 @@
+{
+  "locals": [
+    {
+      "local": "43",
+      "name": "UA Local 43",
+      "state": "TN",
+      "website": "",
+      "jobBoardUrl": "https://ua.org/great-opportunities/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "The Chattanooga flyer on the UA Great Opportunities board names UA Local 43. The local hall site was not opened."
+    },
+    {
+      "local": "208",
+      "name": "UA Local 208",
+      "state": "CO",
+      "website": "",
+      "jobBoardUrl": "https://board.uniontoolbox.com/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 2,
+      "dateResearched": "2026-12-17",
+      "notes": "Two calls were read on the Union Toolbox call-out board, which cites https://pipe208.com/job-line.aspx. The hall page was not opened."
+    },
+    {
+      "local": "230",
+      "name": "UA Local 230",
+      "state": "CA",
+      "website": "",
+      "jobBoardUrl": "https://board.uniontoolbox.com/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "One call was read on the Union Toolbox call-out board, which cites https://www.ualocal230.org/contractors/local230manpower/. The hall page was not opened."
+    },
+    {
+      "local": "333",
+      "name": "UA Local 333",
+      "state": "MI",
+      "website": "",
+      "jobBoardUrl": "https://ua.org/great-opportunities/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "The Lansing plumbing flyer on the UA Great Opportunities board names UA Local 333. The local hall site was not opened."
+    },
+    {
+      "local": "452",
+      "name": "UA Local 452",
+      "state": "KY",
+      "website": "",
+      "jobBoardUrl": "https://ua.org/great-opportunities/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "The Lexington flyer on the UA Great Opportunities board names UA Local 452. The local hall site was not opened."
+    }
+  ]
+}
