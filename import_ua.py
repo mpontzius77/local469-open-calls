@@ -43,8 +43,15 @@ def manpower_number(job):
     return match.group(1) if match else ""
 
 
+def norm_class(name):
+    text = (name or "").strip().lower()
+    if text.startswith("journeyman "):
+        text = text[len("journeyman "):]
+    return text
+
+
 def key(job):
-    classes = ",".join(sorted(job.get("classifications") or []))
+    classes = ",".join(sorted(norm_class(item) for item in (job.get("classifications") or [])))
     base = "|".join(
         (job.get(field) or "").strip().lower()
         for field in ("contractor", "project", "city", "state")
