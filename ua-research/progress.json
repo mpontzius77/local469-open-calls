@@ -30,7 +30,11 @@
     "plains": {
       "states": ["CO", "KS", "MT", "NE", "NM", "ND", "SD", "UT", "WY"],
       "file": "ua-research/plains.json",
-      "status": "in_progress"
+      "status": "imported",
+      "locals": 14,
+      "activeJobs": 21,
+      "loginRestricted": 4,
+      "note": "South Dakota has no separate hall. Local 300 in Mandan covers the Dakotas. 19 Local 140 calls and 2 Local 208 job-line calls were imported. Four national manpower rows in Harwood and Santa Teresa were not copied and were not given a local number."
     },
     "west": {
       "states": ["AK", "AZ", "CA", "HI", "ID", "NV", "OR", "WA"],
@@ -52,7 +56,9 @@
     "toolbox": {
       "states": ["Union Toolbox and travel-card boards only."],
       "file": "ua-research/toolbox.json",
-      "status": "in_progress"
+      "status": "imported",
+      "activeJobs": 4,
+      "note": "Local 208 Windsor and Kiewit calls now come from the hall job line. 39 copies of the national manpower board were left out."
     },
     "aggregators": {
       "states": ["Third-party aggregator sites only. Skip ua.org and local hall sites."],

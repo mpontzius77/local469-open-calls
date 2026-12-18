@@ -5,6 +5,7 @@ or Third-Party Verified, with a source URL and both locals named.
 Member-login and unverified leads stay in the region files and are not shown.
 """
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -37,6 +38,11 @@ def load(name):
         return empty
 
 
+def manpower_number(job):
+    match = re.search(r"ua-mp-(\d+)", job.get("id") or "")
+    return match.group(1) if match else ""
+
+
 def key(job):
     classes = ",".join(sorted(job.get("classifications") or []))
     base = "|".join(
@@ -44,7 +50,7 @@ def key(job):
         for field in ("contractor", "project", "city", "state")
     ) + "|" + classes
     if national_posting(job):
-        return base + "|" + (job.get("id") or "")
+        return base + "|" + (manpower_number(job) or job.get("id") or "")
     return base
 
 
@@ -105,7 +111,7 @@ def to_site(job):
         "filled": 0,
         "openSlots": job.get("workersNeeded") if isinstance(job.get("workersNeeded"), int) else 0,
         "dispatchType": "",
-        "schedule": job.get("duration") or job.get("schedule") or "",
+        "schedule": job.get("schedule") or "",
         "shift": job.get("shift") or "",
         "reportTime": "",
         "startDate": job.get("startDate") or "",
@@ -141,6 +147,13 @@ def national_posting(job):
     return any("ua.org/manpower-postings" in (url or "") for url in (job.get("sourceUrls") or []))
 
 
+def manpower_table_copy(job):
+    urls = [url or "" for url in (job.get("sourceUrls") or [])]
+    if not urls or not any("ua.org/manpower-postings" in url for url in urls):
+        return False
+    return all("ua.org/" in url for url in urls)
+
+
 def eligible(job):
     if job.get("status") != "active":
         return False
@@ -160,6 +173,7 @@ def eligible(job):
 
 def main():
     seen = set()
+    seen_ids = set()
     active = []
     history = []
     locals_by_number = {}
@@ -174,6 +188,8 @@ def main():
         leads.extend(packet.get("unverifiedLeads") or [])
         needed.extend(packet.get("sourcesStillNeeded") or [])
         for job in packet.get("jobs") or []:
+            if name != "manpower.json" and manpower_table_copy(job):
+                continue
             if job.get("status") in {"filled", "expired", "canceled"}:
                 history.append(job)
                 continue
@@ -188,9 +204,12 @@ def main():
                 })
                 continue
             marker = key(job)
-            if marker in seen:
+            job_id = job.get("id") or ""
+            if marker in seen or (job_id and job_id in seen_ids):
                 continue
             seen.add(marker)
+            if job_id:
+                seen_ids.add(job_id)
             active.append(to_site(job))
 
     hall_keys = local_469_keys()

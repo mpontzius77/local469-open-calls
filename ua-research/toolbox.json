@@ -1,0 +1,424 @@
+{
+  "region": "toolbox",
+  "researchedAt": "2026-12-17",
+  "locals": [
+    {
+      "local": "43",
+      "name": "UA Local 43",
+      "state": "TN",
+      "website": "",
+      "jobBoardUrl": "https://ua.org/great-opportunities/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "The Chattanooga flyer on the UA Great Opportunities board names UA Local 43. The local hall site was not opened."
+    },
+    {
+      "local": "208",
+      "name": "UA Local 208",
+      "state": "CO",
+      "website": "",
+      "jobBoardUrl": "https://board.uniontoolbox.com/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 2,
+      "dateResearched": "2026-12-17",
+      "notes": "Two calls were read on the Union Toolbox call-out board, which cites https://pipe208.com/job-line.aspx. The hall page was not opened."
+    },
+    {
+      "local": "230",
+      "name": "UA Local 230",
+      "state": "CA",
+      "website": "",
+      "jobBoardUrl": "https://board.uniontoolbox.com/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "One call was read on the Union Toolbox call-out board, which cites https://www.ualocal230.org/contractors/local230manpower/. The hall page was not opened."
+    },
+    {
+      "local": "333",
+      "name": "UA Local 333",
+      "state": "MI",
+      "website": "",
+      "jobBoardUrl": "https://ua.org/great-opportunities/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "The Lansing plumbing flyer on the UA Great Opportunities board names UA Local 333. The local hall site was not opened."
+    },
+    {
+      "local": "452",
+      "name": "UA Local 452",
+      "state": "KY",
+      "website": "",
+      "jobBoardUrl": "https://ua.org/great-opportunities/",
+      "loginRequired": false,
+      "contactRequired": false,
+      "contact": "",
+      "jobsFound": 1,
+      "dateResearched": "2026-12-17",
+      "notes": "The Lexington flyer on the UA Great Opportunities board names UA Local 452. The local hall site was not opened."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "ua-43-chattanooga-tig",
+      "title": "TIG welders for fab shop and job sites",
+      "classifications": [
+        "Pipe Welder",
+        "TIG",
+        "Stainless Steel"
+      ],
+      "contractor": "",
+      "project": "Fab shop and job sites",
+      "projectDescription": "TIG welding on stainless and carbon pipe for long-term fab shop work and other job sites in Local 43's jurisdiction.",
+      "projectTags": [
+        "Fabrication Shop",
+        "Long-Term Contract"
+      ],
+      "city": "Chattanooga",
+      "state": "TN",
+      "originatingLocal": "43",
+      "jurisdictionLocal": "43",
+      "workersNeeded": null,
+      "baseWage": 38.15,
+      "otRate": null,
+      "dtRate": null,
+      "perDiem": null,
+      "perDiemPeriod": "",
+      "lodging": "",
+      "travel": "",
+      "bonuses": "$5 to $6 over scale on some contractors",
+      "shiftDifferential": null,
+      "weeklyHours": null,
+      "schedule": "5/8s+, 5/10s+, or 6/10s+",
+      "shift": "",
+      "weekends": "",
+      "duration": "A couple of months to several years",
+      "startDate": "",
+      "applicationInstructions": "Use the form on the UA Great Opportunities page. The flyer says a United Association representative will contact applicants.",
+      "contact": "",
+      "sourceUrls": [
+        "https://ua.org/great-opportunities/",
+        "https://ua.org/opening-job/fabrication-fab-shop-work-and-various-job-locations/",
+        "https://ua.org/wp-content/uploads/2026/11/UA-Flyer-Project-Local-43-Fab-Shop-Project-Work-Chattanooga-TN.pdf",
+        "https://board.uniontoolbox.com/"
+      ],
+      "postingDate": "2026-11-18",
+      "lastVerified": "2026-12-17",
+      "status": "active",
+      "verification": "Officially Verified",
+      "notes": "Wage is the posted on-the-check rate. Stick welding is described as a plus. No certifications required; a gate test is required. Benefits posted at $16.00 per hour and total package at $54.15. Some contractors pay $43.15 to $44.15."
+    },
+    {
+      "id": "ua-230-university-mechanical",
+      "title": "Journeyman pipefitter",
+      "classifications": [
+        "Journeyman Pipefitter"
+      ],
+      "contractor": "University Mechanical",
+      "project": "",
+      "projectDescription": "List call for one journeyman pipefitter.",
+      "projectTags": [],
+      "city": "San Diego / Imperial",
+      "state": "CA",
+      "originatingLocal": "230",
+      "jurisdictionLocal": "230",
+      "workersNeeded": 1,
+      "baseWage": null,
+      "otRate": null,
+      "dtRate": null,
+      "perDiem": null,
+      "perDiemPeriod": "",
+      "lodging": "",
+      "travel": "",
+      "bonuses": "",
+      "shiftDifferential": null,
+      "weeklyHours": null,
+      "schedule": "",
+      "shift": "",
+      "weekends": "",
+      "duration": "",
+      "startDate": "2026-12-17",
+      "applicationInstructions": "Dispatch in person at the hall, 7:00 to 11:30 am. Drug and alcohol screening.",
+      "contact": "",
+      "sourceUrls": [
+        "https://board.uniontoolbox.com/",
+        "https://www.ualocal230.org/contractors/local230manpower/"
+      ],
+      "postingDate": "2026-12-17",
+      "lastVerified": "2026-12-17",
+      "status": "active",
+      "verification": "Third-Party Verified",
+      "notes": "The hall did not post hours. Union Toolbox displayed an assumed 5x8 week; that assumption is not recorded as the schedule. Read on the call-out board; the hall page was not opened."
+    },
+    {
+      "id": "ua-333-lansing-plumbing",
+      "title": "Plumbers, pipefitters, and welders",
+      "classifications": [
+        "Plumber",
+        "Pipefitter",
+        "Pipe Welder"
+      ],
+      "contractor": "",
+      "project": "Plumbing and mechanical projects",
+      "projectDescription": "Commercial, industrial, institutional, and multi-family plumbing across Local 333's jurisdiction.",
+      "projectTags": [
+        "Long-Term Contract"
+      ],
+      "city": "Lansing",
+      "state": "MI",
+      "originatingLocal": "333",
+      "jurisdictionLocal": "333",
+      "workersNeeded": null,
+      "baseWage": 47.54,
+      "otRate": null,
+      "dtRate": null,
+      "perDiem": null,
+      "perDiemPeriod": "",
+      "lodging": "",
+      "travel": "",
+      "bonuses": "",
+      "shiftDifferential": null,
+      "weeklyHours": 40,
+      "schedule": "40 hours, with overtime on various projects",
+      "shift": "",
+      "weekends": "",
+      "duration": "12 months or more",
+      "startDate": "",
+      "applicationInstructions": "Use the form on the UA Great Opportunities page. The flyer says a United Association representative will contact applicants.",
+      "contact": "",
+      "sourceUrls": [
+        "https://ua.org/great-opportunities/",
+        "https://ua.org/wp-content/uploads/2026/11/UA_Flyer_Commercial-Industrial-Institutional-and-Multi-Family-Plumbing-Projects-v3.pdf"
+      ],
+      "postingDate": "",
+      "lastVerified": "2026-12-17",
+      "status": "active",
+      "verification": "Officially Verified",
+      "notes": "Posted base wage. Total package posted at $74.28. Overtime is paid on benefits. Drug test and journeyman-level experience. The flyer says projects were expected to start in 2025 and last two years. The Great Opportunities page still listed this opening on 2026-12-17."
+    },
+    {
+      "id": "ua-452-lexington-university",
+      "title": "Plumbers, pipefitters, and welders at the University of Kentucky",
+      "classifications": [
+        "Plumber",
+        "Pipefitter",
+        "Pipe Welder"
+      ],
+      "contractor": "",
+      "project": "University of Kentucky",
+      "projectDescription": "Multiple projects at the University of Kentucky. The flyer also names hospital and distillery work around Lexington.",
+      "projectTags": [
+        "Long-Term Contract"
+      ],
+      "city": "Lexington",
+      "state": "KY",
+      "originatingLocal": "452",
+      "jurisdictionLocal": "452",
+      "workersNeeded": null,
+      "baseWage": 43.25,
+      "otRate": null,
+      "dtRate": null,
+      "perDiem": null,
+      "perDiemPeriod": "",
+      "lodging": "",
+      "travel": "",
+      "bonuses": "",
+      "shiftDifferential": null,
+      "weeklyHours": null,
+      "schedule": "5/8s or 4/10s, with additional overtime",
+      "shift": "",
+      "weekends": "",
+      "duration": "1 year plus",
+      "startDate": "",
+      "applicationInstructions": "Use the form on the UA Great Opportunities page. The flyer says a United Association representative will contact applicants.",
+      "contact": "",
+      "sourceUrls": [
+        "https://ua.org/great-opportunities/",
+        "https://ua.org/wp-content/uploads/2025/10/UA-Flyer-Project-Lexington-KY_U-of-Kentucky-ENGESP-v2.pdf"
+      ],
+      "postingDate": "",
+      "lastVerified": "2026-12-17",
+      "status": "active",
+      "verification": "Officially Verified",
+      "notes": "Posted hourly wage. Total package posted at $65.50. Annual drug screen. The Great Opportunities page still listed this opening on 2026-12-17."
+    }
+  ],
+  "unverifiedLeads": [
+    {
+      "contractor": "BKI",
+      "project": "SML2 Data Center",
+      "city": "Ridgeville",
+      "state": "SC",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/11/UA-Pipefitters-Needed-for-BKI-SML2-Data-Center-Project-Ridgeville-SC-v2.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "BKI",
+      "project": "BKI Fab Shop",
+      "city": "Apex",
+      "state": "NC",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/11/UA-Pipefitters-Pipe-Welders-Apex-NC.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "Micron Technology",
+      "project": "Micron expansion",
+      "city": "Boise",
+      "state": "ID",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/11/UA-Flyer-Project-Micron-Project-Boise-ID.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Calumet Refinery Shutdown",
+      "city": "Great Falls",
+      "state": "MT",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/11/UA-Flyer-Project-Calumet-Refinery-Great-Falls-MT.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Procter & Gamble Expansion",
+      "city": "Mason",
+      "state": "OH",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/08/Pipefitter-and-Welding-Work-Procter-Gamble-Expansion-Mason-OH.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Northwest Ohio pipefitter and welder jobs",
+      "city": "Lima",
+      "state": "OH",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/08/Pipefitters-and-Welders-needed-for-Northwest-Ohio-jobs-v3.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Greater Cincinnati pipe, plumbing, and HVAC work",
+      "city": "Cincinnati",
+      "state": "OH",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/08/Pipefitter-Welding-Plumbing-or-HVAC-Tech-work-Greater-Cincinnati.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Metro Detroit commercial plumbing",
+      "city": "Detroit",
+      "state": "MI",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/05/Multiple-Commercial-Plumber-Positions-available-throughout-the-Metro-Detroit-area-v5.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "The Barn Data Center",
+      "city": "Saline Township",
+      "state": "MI",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/06/Long-term-work-on-The-Barn-Data-Center-Project-v4.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Metro Detroit HVAC/R service",
+      "city": "Detroit",
+      "state": "MI",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/05/HVACR-Service-Technicians-needed-throughout-the-Metro-Detroit-area.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Metro Detroit industrial, commercial, and data center work",
+      "city": "Detroit",
+      "state": "MI",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/05/Pipefitters-and-Pipe-Welders-needed-for-various-projects-in-the-Metro-Detroit-area-v2.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Buffalo commercial, industrial, and residential work",
+      "city": "Buffalo",
+      "state": "NY",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/05/Commercial-Industrial-and-Residential-projects-in-the-Buffalo_NY-Flyer-v3.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Harwood Data Center",
+      "city": "Harwood",
+      "state": "ND",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/04/Pipefitters-Welders-Plumbers-Harwood-Data-Center-ND-Flyer-v3.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Mesabi Metallics",
+      "city": "Nashwauk",
+      "state": "MN",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/04/Pipefitters-and-Pipe-Welders-needed-at-Mesabi-Metallics-Nashwauk-MN-Flyer-v4.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number. It also says work through November 2026, which is past as of 2026-12-17."
+    },
+    {
+      "contractor": "",
+      "project": "Columbus and central Ohio projects",
+      "city": "Columbus",
+      "state": "OH",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2026/07/Multiple-jobs-across-Columbus-and-Central-Ohio-Flyer-v2.2.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Atlanta pipefitter and combo welder jobs",
+      "city": "Atlanta",
+      "state": "GA",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2025/10/UA-Flyer-Project-Multiple-Projects-in_Atlanta-GA-v3.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "",
+      "project": "Anchorage commercial construction and remodel",
+      "city": "Anchorage",
+      "state": "AK",
+      "sourceUrl": "https://ua.org/wp-content/uploads/2025/10/UA-Flyer-Project-Commercial-Construction-and-Remodel-Projects-_Anchorage-AK-v3.pdf",
+      "reason": "UA Great Opportunities flyer does not name a UA local number."
+    },
+    {
+      "contractor": "Day & Zimmermann",
+      "project": "Hatch outage",
+      "city": "",
+      "state": "GA",
+      "sourceUrl": "http://www.findunionwork.com/outage_detail.aspx?id=725",
+      "reason": "Union Toolbox lists this as an outage outlook, not a job call. It names pipefitter local 177 but does not post a pipefitter call."
+    },
+    {
+      "contractor": "Day & Zimmermann",
+      "project": "River Bend Nuclear Power Station outage",
+      "city": "",
+      "state": "LA",
+      "sourceUrl": "http://www.findunionwork.com/outage_detail.aspx?id=728",
+      "reason": "Union Toolbox lists this as an outage outlook, not a job call. It names pipefitter local 198 but does not post a pipefitter call."
+    },
+    {
+      "contractor": "",
+      "project": "Gas pipelines being built or approved",
+      "city": "",
+      "state": "",
+      "sourceUrl": "https://www.eia.gov/naturalgas/data.php",
+      "reason": "Union Toolbox outlook of EIA pipeline projects does not name a UA local."
+    }
+  ],
+  "sourcesStillNeeded": [
+    "https://local798.org/dispatch/ \u2014 UA Local 798 pipeline dispatch sheet. Union Toolbox links it and says the site blocks automated readers. Not copied here.",
+    "https://www.ua140.com/open-job-calls-2/ \u2014 UA Local 140 open calls. Union Toolbox links it and says the page terms do not allow republishing. Not copied here.",
+    "https://ualocal469.org/job-board/ \u2014 UA Local 469 job board. Union Toolbox says the calls are behind the hall login. Not opened.",
+    "https://ua290.org/dispatch/open-calls/ \u2014 UA Local 290 open calls. Union Toolbox could not read the page. Not copied here."
+  ]
+}

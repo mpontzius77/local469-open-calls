@@ -808,9 +808,10 @@
           ${row("Drug free", job.drugFree ? "Yes" : "Not marked")}
           ${row("Foreman", job.foreman)}
           ${row("Required certifications", certs)}
-          ${row("Originating local", job.originatingLocal ? "UA " + job.originatingLocal : "")}
+          ${row("Originating local", job.originatingLocal ? (String(job.originatingLocal).startsWith("UA") ? job.originatingLocal : "UA " + job.originatingLocal) : "")}
           ${row("Jurisdiction local", job.jurisdictionLocal ? "UA " + job.jurisdictionLocal : "")}
           ${row("Per diem", job.perDiem > 0 ? "$" + Number(job.perDiem).toFixed(2) + (job.perDiemPeriod ? " per " + job.perDiemPeriod : "") : "")}
+          ${row("Bonuses", job.bonuses)}
           ${row("Listed total compensation", job.listedTotalCompensation > 0 ? "$" + Number(job.listedTotalCompensation).toFixed(2) : "")}
           ${row("OT", job.otRate > 0 ? hourly(job.otRate) : "")}
           ${row("DT", job.dtRate > 0 ? hourly(job.dtRate) : "")}
