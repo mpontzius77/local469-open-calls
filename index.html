@@ -188,9 +188,17 @@
       background: var(--paper);
       border-bottom: 1px solid var(--line);
     }
-    input[type="search"] { flex: 1 1 15rem; min-width: 0; }
+    input[type="search"] { flex: 1 1 100%; min-width: 0; }
+    .toolbar .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 16rem;
+      min-width: 0;
+      white-space: nowrap;
+    }
     .toolbar select {
-      flex: 1 1 9rem;
+      flex: 1 1 auto;
       min-width: 0;
       min-height: 44px;
       border: 1px solid #d7c6b2;
@@ -392,9 +400,20 @@
       .zipbar label[for="miles"] { grid-row: 3; }
       #zip, #miles { width: 100%; min-width: 0; }
       #zip-status:empty { display: none; }
-      .toolbar { padding: 10px 16px; }
-      .toolbar input[type="search"] { flex-basis: 100%; }
-      #sort { flex: 1; min-width: 0; }
+      .toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 16px;
+      }
+      .toolbar .field {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        flex: 0 0 auto;
+        width: 100%;
+      }
+      .toolbar select { width: 100%; }
       .view-switch {
         display: flex;
         gap: 8px;
@@ -479,7 +498,7 @@
   </details>
   <div class="toolbar">
     <input id="q" type="search" aria-label="Search calls" placeholder="Search site, contractor, trade, or call #" />
-    <label for="sort">Sort by</label>
+    <label class="field" for="sort">Sort by
     <select id="sort">
       <option value="nearest">Closest (when ZIP is set)</option>
       <option value="hourly">Highest listed hourly pay</option>
@@ -492,13 +511,17 @@
       <option value="verified">Last verified</option>
       <option value="incentive">Highest listed hourly incentive</option>
     </select>
-    <label for="state-filter">State</label>
+    </label>
+    <label class="field" for="state-filter">State
     <select id="state-filter" aria-label="State"><option value="">Any state</option></select>
-    <label for="trade">Trade</label>
+    </label>
+    <label class="field" for="trade">Trade
     <select id="trade" aria-label="Trade"><option value="">Any trade</option></select>
-    <label for="project-tag">Project</label>
+    </label>
+    <label class="field" for="project-tag">Project
     <select id="project-tag" aria-label="Project"><option value="">Any project</option></select>
-    <label for="hours-filter">Hours</label>
+    </label>
+    <label class="field" for="hours-filter">Hours
     <select id="hours-filter" aria-label="Weekly hours">
       <option value="any">Any hours</option>
       <option value="40">40+</option>
@@ -506,13 +529,36 @@
       <option value="60">60+</option>
       <option value="70">70+</option>
     </select>
-    <label for="shift-filter">Shift</label>
+    </label>
+    <label class="field" for="shift-filter">Shift
     <select id="shift-filter" aria-label="Shift">
       <option value="any">Any shift</option>
       <option value="day">Day</option>
       <option value="night">Night</option>
       <option value="weekend">Weekends</option>
     </select>
+    </label>
+    <label class="field" for="wage-filter">Wage
+    <select id="wage-filter" aria-label="Hourly wage">
+      <option value="any">Any wage</option>
+      <option value="listed">Wage listed</option>
+      <option value="40">$40+/hr</option>
+      <option value="50">$50+/hr</option>
+      <option value="60">$60+/hr</option>
+      <option value="70">$70+/hr</option>
+    </select>
+    </label>
+    <label class="field" for="perdiem-filter">Per diem
+    <select id="perdiem-filter" aria-label="Per diem">
+      <option value="any">Any per diem</option>
+      <option value="listed">Per diem listed</option>
+      <option value="day100">$100+ per day</option>
+      <option value="day150">$150+ per day</option>
+    </select>
+    </label>
+    <label class="field" for="union-filter">Union
+    <select id="union-filter" aria-label="Union local"><option value="">Any union</option></select>
+    </label>
   </div>
   <nav class="view-switch" aria-label="Results view">
     <button type="button" class="ghost" data-view="calls" aria-controls="call-results" aria-pressed="true">Calls</button>
@@ -747,7 +793,30 @@
       if (shift === "day" && !/day/i.test(job.shift || "")) return false;
       if (shift === "night" && !/night/i.test(job.shift || "")) return false;
       if (shift === "weekend" && !/weekend/i.test((job.shift || "") + " " + (job.weekends || "") + " " + (job.schedule || ""))) return false;
+      const wage = document.getElementById("wage-filter").value;
+      if (wage === "listed" && !(job.pay > 0)) return false;
+      if (wage !== "any" && wage !== "listed" && !(job.pay >= Number(wage))) return false;
+      const perDiem = document.getElementById("perdiem-filter").value;
+      if (perDiem === "listed" && !(job.perDiem > 0)) return false;
+      if (perDiem === "day100" && !(job.perDiem >= 100 && job.perDiemPeriod === "day")) return false;
+      if (perDiem === "day150" && !(job.perDiem >= 150 && job.perDiemPeriod === "day")) return false;
+      const union = document.getElementById("union-filter").value;
+      if (union && !jobUnions(job).includes(union)) return false;
       return true;
+    }
+
+    function unionId(value) {
+      const text = String(value || "").trim();
+      const number = text.match(/^UA\s+(\d+)$/i);
+      return number ? number[1] : text;
+    }
+
+    function jobUnions(job) {
+      return [...new Set([job.originatingLocal, job.jurisdictionLocal].map(unionId).filter(Boolean))];
+    }
+
+    function unionLabel(value) {
+      return /^\d+$/.test(value) ? "UA " + value : value;
     }
 
     function callHtml(job) {
@@ -1096,6 +1165,10 @@
     async function main() {
       const data = window.JOB_DATA || await (await fetch("jobs.json")).json();
       const nationwide = (window.UA_JOBS && window.UA_JOBS.jobs) || [];
+      for (const job of data.jobs) {
+        if (!job.originatingLocal) job.originatingLocal = "469";
+        if (!job.jurisdictionLocal) job.jurisdictionLocal = "469";
+      }
       jobs = data.jobs.concat(nationwide);
       const split = splitJobs(jobs);
       pinned = split.pinned;
@@ -1181,8 +1254,26 @@
       fill("state-filter", STATES);
       fill("trade", TRADES);
       fill("project-tag", PROJECTS);
+      const unions = [...new Set(jobs.flatMap(jobUnions))].sort((a, b) => {
+        const an = /^\d+$/.test(a);
+        const bn = /^\d+$/.test(b);
+        if (an && bn) return Number(a) - Number(b);
+        if (an) return -1;
+        if (bn) return 1;
+        return a.localeCompare(b);
+      });
+      const unionSelect = document.getElementById("union-filter");
+      unions.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = unionLabel(value);
+        unionSelect.appendChild(option);
+      });
+      unionSelect.addEventListener("change", refresh);
       document.getElementById("hours-filter").addEventListener("change", refresh);
       document.getElementById("shift-filter").addEventListener("change", refresh);
+      document.getElementById("wage-filter").addEventListener("change", refresh);
+      document.getElementById("perdiem-filter").addEventListener("change", refresh);
       document.getElementById("sort").addEventListener("change", render);
       document.getElementById("miles").addEventListener("change", refresh);
       document.getElementById("zip-form").addEventListener("submit", (event) => {
