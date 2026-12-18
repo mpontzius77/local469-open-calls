@@ -63,7 +63,10 @@
     "aggregators": {
       "states": ["Third-party aggregator sites only. Skip ua.org and local hall sites."],
       "file": "ua-research/aggregators.json",
-      "status": "in_progress"
+      "status": "imported",
+      "activeJobs": 1,
+      "unverifiedLeads": 23,
+      "note": "CTI Field Services in Deer Park, Texas is a Local 211 call. The ad states $42 to $50 an hour, so no single base wage was stored. The other aggregator listings stayed leads."
     },
     "verification": {
       "states": ["reviews every research file; does not collect new states"],

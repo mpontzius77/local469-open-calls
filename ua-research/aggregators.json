@@ -1,0 +1,248 @@
+{
+  "region": "aggregators",
+  "researchedAt": "2026-12-17",
+  "locals": [],
+  "jobs": [
+    {
+      "id": "ua-211-cti-hvac-deer-park",
+      "title": "Commercial HVAC Service Technician",
+      "classifications": ["HVAC/Mechanical Piping", "Refrigeration Piping"],
+      "contractor": "CTI Field Services",
+      "project": "Commercial HVAC service, greater Houston",
+      "projectDescription": "Service, troubleshoot, repair, maintain, and occasionally install commercial HVAC and refrigeration equipment, including rooftop units, split systems, and chillers when work is available. Based in Deer Park with occasional travel to other Houston-area cities. Posted pay is $42 to $50 per hour depending on experience. No single base wage is stated.",
+      "projectTags": ["Maintenance", "Repair"],
+      "city": "Deer Park",
+      "state": "TX",
+      "originatingLocal": "211",
+      "jurisdictionLocal": "211",
+      "workersNeeded": null,
+      "baseWage": null,
+      "otRate": null,
+      "dtRate": null,
+      "perDiem": null,
+      "perDiemPeriod": "",
+      "lodging": "",
+      "travel": "Occasional travel to Baytown, Conroe, Freeport, Galveston, and Bay City.",
+      "bonuses": "Boot allowance. Uniforms provided. $50 per month mobile phone allowance.",
+      "shiftDifferential": null,
+      "weeklyHours": null,
+      "schedule": "",
+      "shift": "Service calls, including emergency calls",
+      "weekends": "",
+      "duration": "",
+      "startDate": "",
+      "applicationInstructions": "Apply from the Adzuna listing. Prior union membership is not required. Hires must be or become members of Pipefitters Local 211.",
+      "contact": "",
+      "sourceUrls": [
+        "https://www.adzuna.com/details/5016655872",
+        "https://www.pipefitterslocal211.com/",
+        "https://www.pipefitterslocal211.com/jurisdiction.aspx"
+      ],
+      "postingDate": "",
+      "lastVerified": "2026-12-17",
+      "status": "active",
+      "verification": "Third-Party Verified",
+      "notes": "Adzuna states $42 to $50 per hour depending on experience, weekly pay, a company service truck, and company-paid medical, dental, vision, and pension. No single base wage, headcount, or start date is stated. Pipe Fitters Local 211's public site identifies the local as a United Association local, lists a Deer Park hall, and includes Harris County in its jurisdiction. Deer Park is in Harris County."
+    }
+  ],
+  "unverifiedLeads": [
+    {
+      "contractor": "WECTEC Staffing Services / Westinghouse",
+      "project": "Pipe fitter for the Brunswick spring outage",
+      "city": "Manning",
+      "state": "SC",
+      "sourceUrl": "https://www.nukeworker.com/job/job/fitter/512906/",
+      "reason": "NukeWorker pipe fitter call for a Brunswick outage does not name a UA local or United Association affiliation. Listed pay was not copied because the local is unconfirmed."
+    },
+    {
+      "contractor": "WECTEC Staffing Services / Westinghouse",
+      "project": "Field orbital welder, Brunswick nuclear outage",
+      "city": "Southport",
+      "state": "NC",
+      "sourceUrl": "https://www.nukeworker.com/job/job/field-orbital-welder-nuclear-outage/512516/",
+      "reason": "NukeWorker welder call does not name a UA local or United Association affiliation."
+    },
+    {
+      "contractor": "Constellation",
+      "project": "Apprentice plumber",
+      "city": "Baltimore",
+      "state": "MD",
+      "sourceUrl": "https://www.nukeworker.com/job/job/apprentice-plumber/512696/",
+      "reason": "Plumbing apprentice posting does not name a UA local. It expires 2026-12-26."
+    },
+    {
+      "contractor": "Rice Lake Construction / Water Resources Group",
+      "project": "Union pipefitters and plumbers, water and wastewater construction",
+      "city": "Deerwood",
+      "state": "MN",
+      "sourceUrl": "https://www.adzuna.com/details/5877970042",
+      "reason": "Asks for a union pipefitter or plumber anywhere in Minnesota but does not name a local. The displayed salary is an Adzuna estimate."
+    },
+    {
+      "contractor": "Siemens",
+      "project": "Union HVAC mechanical equipment serviceman",
+      "city": "Phoenix",
+      "state": "AZ",
+      "sourceUrl": "https://www.adzuna.com/land/ad/5978379679?se=IlY1_n768RGscMmn47tBvg&title=Union_HVAC_Mechanical_Equipment_Serviceman&v=620F614E8AC80D9B55354BD604A79CB965E3E6EF",
+      "reason": "Search snippet cites the UA national plumbers and pipefitters HVAC agreement but does not name a local number. The direct listing did not open."
+    },
+    {
+      "contractor": "Siemens",
+      "project": "Union HVAC service journeyman, chiller or HVAC mechanic",
+      "city": "Scarborough",
+      "state": "ME",
+      "sourceUrl": "https://www.adzuna.com/land/ad/6002069965?se=IlY1_n768RGscMmn47tBvg&title=Union_HVAC_Service_Journeyman%3A_Chiller_Mechanic_or_HVAC_Journeyman_Mechanic&v=5F8230649899179950388E85A2476184AA63C3DE",
+      "reason": "Search snippet cites the UA national HVAC agreement but does not name a local number. The direct listing did not open."
+    },
+    {
+      "contractor": "Siemens",
+      "project": "Union HVAC service journeyman, Richmond branch",
+      "city": "Richmond",
+      "state": "VA",
+      "sourceUrl": "https://www.adzuna.com/details/5991072911",
+      "reason": "Posting cites the UA national plumbers and pipefitters HVAC agreement and says candidates need union authorization, but it does not name a local number. The displayed annual pay is an Adzuna estimate."
+    },
+    {
+      "contractor": "P1 Service",
+      "project": "HVAC tradesman",
+      "city": "Lenexa",
+      "state": "KS",
+      "sourceUrl": "https://www.adzuna.com/details/5973601546",
+      "reason": "Posting says the seat is represented by Pipefitters Local Union 208. No second source confirmed that Local 208 is the United Association local for Lenexa. The displayed annual pay is an Adzuna estimate."
+    },
+    {
+      "contractor": "P1 Service",
+      "project": "HVAC service technician",
+      "city": "Windsor",
+      "state": "CO",
+      "sourceUrl": "https://www.adzuna.com/details/5898398110",
+      "reason": "Posting says the seat is represented by Pipefitters Local Union 208. No second source confirmed United Association affiliation or Windsor coverage. The displayed annual pay is an Adzuna estimate."
+    },
+    {
+      "contractor": "B&D Industries",
+      "project": "Journeyman plumber",
+      "city": "Albuquerque",
+      "state": "NM",
+      "sourceUrl": "https://www.adzuna.com/details/5601980486",
+      "reason": "Posting says applicants must join Local Union 412 and that pay follows that agreement. No second source confirmed Local 412 is a United Association local."
+    },
+    {
+      "contractor": "SPS Companies, Fire Protection Division / Pipe Fabricators",
+      "project": "Warehouse production, fire-protection pipe fabrication",
+      "city": "Maple Grove",
+      "state": "MN",
+      "sourceUrl": "https://www.adzuna.com/details/5946770504",
+      "reason": "Posting names local 417 PipeFitters Union and a starting hourly wage, but it does not say United Association and no second source confirmed the local."
+    },
+    {
+      "contractor": "University of Montana Housing",
+      "project": "HVAC journeyman",
+      "city": "Missoula",
+      "state": "MT",
+      "sourceUrl": "https://www.adzuna.com/details/5931814791",
+      "reason": "Bargaining unit is named Plumbers and Pipefitters Local 459. The public site at local459.org is Office and Professional Employees, not the United Association, so the UA local was not confirmed."
+    },
+    {
+      "contractor": "University of Montana Facilities Services",
+      "project": "HVAC technician",
+      "city": "Missoula",
+      "state": "MT",
+      "sourceUrl": "https://www.adzuna.com/details/5913598323",
+      "reason": "Bargaining unit is named Association of Plumbers and Pipefitters, with no local number and no United Association statement."
+    },
+    {
+      "contractor": "University of Montana Housing",
+      "project": "Journeyman plumber",
+      "city": "Missoula",
+      "state": "MT",
+      "sourceUrl": "https://www.adzuna.com/details/5913604563",
+      "reason": "Bargaining unit is named Association of Plumbers and Pipefitters, with no local number and no United Association statement."
+    },
+    {
+      "contractor": "Municipality of Anchorage",
+      "project": "Journeyman certified plumber, facility maintenance",
+      "city": "Anchorage",
+      "state": "AK",
+      "sourceUrl": "https://www.adzuna.com/details/5764276397",
+      "reason": "Posting says the seat is represented by Plumbers and Steamfitters Local 367. No second source confirmed that Local 367 is a United Association local."
+    },
+    {
+      "contractor": "The Schebler Company",
+      "project": "Journeyman HVAC service technician",
+      "city": "Bettendorf",
+      "state": "IA",
+      "sourceUrl": "https://www.adzuna.com/details/5852832188",
+      "reason": "Company says it partners with SMART Local 91 and Local 25 Plumbers and Pipefitters. The posting does not assign this seat to a confirmed United Association local. The displayed annual pay is an Adzuna estimate."
+    },
+    {
+      "contractor": "Astrion",
+      "project": "Pipefitter apprentice, Arnold AFB",
+      "city": "Arnold AFB",
+      "state": "TN",
+      "sourceUrl": "https://www.adzuna.com/search?q=Pipefitter+Apprentice+Local+572&loc=151946",
+      "reason": "Search card requires a third-year apprentice in Pipefitters Local 572. The full listing did not open, and no second source confirmed Local 572 is a United Association local."
+    },
+    {
+      "contractor": "J.F. Ahern Co.",
+      "project": "Boiler technician",
+      "city": "Stevens Point",
+      "state": "WI",
+      "sourceUrl": "https://www.adzuna.com/search?q=pipefitter%20union&loc=151946&p=2",
+      "reason": "Card says a steamfitter or pipefitter apprenticeship is preferred and mentions the local steamfitters union, but it does not name a local number."
+    },
+    {
+      "contractor": "Merck / MSD",
+      "project": "Pipefitter, Rahway",
+      "city": "Rahway",
+      "state": "NJ",
+      "sourceUrl": "https://www.adzuna.com/search?q=pipefitter%20union&loc=151946&p=3",
+      "reason": "Card says the pipefitter seat is represented by the USW, not the United Association."
+    },
+    {
+      "contractor": "Enerfab",
+      "project": "Mechanical construction manager, data centers",
+      "city": "Cincinnati",
+      "state": "OH",
+      "sourceUrl": "https://www.adzuna.com/details/5976615369",
+      "reason": "Management role supervising union pipefitters. It is not a craft call and does not name a local."
+    },
+    {
+      "contractor": "United Association National Pension Fund",
+      "project": "Senior accountant",
+      "city": "Alexandria",
+      "state": "VA",
+      "sourceUrl": "https://www.adzuna.com/details/5930212959",
+      "reason": "Office accounting job at the UA pension fund, not a pipe-trades dispatch call."
+    },
+    {
+      "contractor": "University of Washington",
+      "project": "Commercial plumber, UW Medical Center Montlake",
+      "city": "Seattle",
+      "state": "WA",
+      "sourceUrl": "https://www.adzuna.com/details/5891509598",
+      "reason": "Card accepts a union apprenticeship or journey status, or four years of experience. It does not name a UA local."
+    },
+    {
+      "contractor": "Washington State University",
+      "project": "Plumber, pipefitter, steamfitter, or fire sprinkler fitter",
+      "city": "Pullman",
+      "state": "WA",
+      "sourceUrl": "https://www.adzuna.com/details/5974880209",
+      "reason": "Card accepts union journey status or four years of experience. It does not name a UA local."
+    }
+  ],
+  "sourcesStillNeeded": [
+    "https://app.roadtechs.com/Jobs?JobTitles=Pipefitter",
+    "https://careers.helmetstohardhats.org/jobs/search",
+    "https://www.unionjobs.com/staffing_list_educational",
+    "https://www.nukeworker.com/job/search_jobs.php",
+    "https://www.adzuna.com/search?q=%22pipefitters%20local%22&loc=151946",
+    "https://www.talent.com/jobs?k=%22United%20Association%22%20pipefitter&l=united%20states",
+    "https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=%22United+Association%22+pipefitter",
+    "https://www.usajobs.gov/Search/Results?k=pipefitter",
+    "https://www.indeed.com/jobs?q=%22UA+Local%22+pipefitter",
+    "https://www.ziprecruiter.com/Jobs/UA-Pipefitter",
+    "https://www.simplyhired.com/search?q=%22UA+Local%22+pipefitter",
+    "https://www.ihireconstruction.com/t-pipefitter-k-jobs.html"
+  ]
+}

@@ -8520,7 +8520,7 @@ window.UA_JOBS = {
         "Refrigeration Piping"
       ],
       "site": "Commercial HVAC service, greater Houston",
-      "projectDescription": "Service, troubleshoot, repair, maintain, and occasionally install commercial HVAC and refrigeration equipment, including rooftop units, split systems, and chillers when work is available. Based in Deer Park with occasional travel to other Houston-area cities.",
+      "projectDescription": "Service, troubleshoot, repair, maintain, and occasionally install commercial HVAC and refrigeration equipment, including rooftop units, split systems, and chillers when work is available. Based in Deer Park with occasional travel to other Houston-area cities. Posted pay is $42 to $50 per hour depending on experience. No single base wage is stated.",
       "projectTags": [
         "Maintenance",
         "Repair"
@@ -8550,7 +8550,7 @@ window.UA_JOBS = {
       "startDate": "",
       "contract": "",
       "drugFree": false,
-      "qualifications": "Service, troubleshoot, repair, maintain, and occasionally install commercial HVAC and refrigeration equipment, including rooftop units, split systems, and chillers when work is available. Based in Deer Park with occasional travel to other Houston-area cities.",
+      "qualifications": "Service, troubleshoot, repair, maintain, and occasionally install commercial HVAC and refrigeration equipment, including rooftop units, split systems, and chillers when work is available. Based in Deer Park with occasional travel to other Houston-area cities. Posted pay is $42 to $50 per hour depending on experience. No single base wage is stated.",
       "reportInstructions": "Apply from the Adzuna listing. Prior union membership is not required. Hires must be or become members of Pipefitters Local 211.",
       "foreman": "",
       "nationwide": true,
