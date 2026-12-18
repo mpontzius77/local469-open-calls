@@ -1,0 +1,223 @@
+"""Merge regional UA research into the site files.
+
+Eligible jobs are active and Officially Verified, UA Signatory Verified,
+or Third-Party Verified, with a source URL and both locals named.
+Member-login and unverified leads stay in the region files and are not shown.
+"""
+import json
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RESEARCH = ROOT / "ua-research"
+ALLOWED = {"Officially Verified", "UA Signatory Verified", "Third-Party Verified"}
+REGIONS = [
+    "northeast.json",
+    "southeast.json",
+    "midwest.json",
+    "south.json",
+    "plains.json",
+    "west.json",
+    "projects.json",
+]
+
+
+def load(name):
+    path = RESEARCH / name
+    if not path.exists():
+        return {"locals": [], "jobs": [], "unverifiedLeads": [], "sourcesStillNeeded": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def key(job):
+    classes = ",".join(sorted(job.get("classifications") or []))
+    return "|".join(
+        (job.get(field) or "").strip().lower()
+        for field in ("contractor", "project", "city", "state")
+    ) + "|" + classes
+
+
+def local_469_keys():
+    path = ROOT / "jobs.json"
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    keys = set()
+    for job in data.get("jobs", []):
+        keys.add(
+            "|".join(
+                [
+                    (job.get("employer") or "").strip().lower(),
+                    (job.get("site") or "").strip().lower(),
+                    (job.get("city") or "").strip().lower(),
+                    (job.get("state") or "AZ").strip().lower(),
+                    (job.get("jobClass") or "").strip().lower(),
+                ]
+            )
+        )
+    return keys
+
+
+def blank_num(value):
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def to_site(job):
+    wage = blank_num(job.get("baseWage"))
+    hours = blank_num(job.get("weeklyHours"))
+    classes = [c for c in job.get("classifications") or [] if c]
+    title = job.get("title") or (classes[0] if classes else "UA call")
+    return {
+        "id": job.get("id") or "",
+        "employer": job.get("contractor") or "",
+        "jobClass": title,
+        "classifications": classes,
+        "site": job.get("project") or "",
+        "projectDescription": job.get("projectDescription") or "",
+        "projectTags": job.get("projectTags") or [],
+        "reportTo": "",
+        "address": "",
+        "fullAddress": ", ".join(part for part in [job.get("city") or "", job.get("state") or ""] if part),
+        "city": job.get("city") or "",
+        "state": job.get("state") or "",
+        "zip": "",
+        "lat": None,
+        "lng": None,
+        "mapped": False,
+        "unmatchedReason": "Nationwide listing. Distance is not pinned until a street address is published.",
+        "pay": wage or 0,
+        "scale": None,
+        "incentivePerHour": blank_num(job.get("shiftDifferential")) or 0,
+        "incentiveNote": "",
+        "totalHourly": wage or 0,
+        "requested": job.get("workersNeeded") if isinstance(job.get("workersNeeded"), int) else 0,
+        "filled": 0,
+        "openSlots": job.get("workersNeeded") if isinstance(job.get("workersNeeded"), int) else 0,
+        "dispatchType": "",
+        "schedule": job.get("duration") or job.get("schedule") or "",
+        "shift": job.get("shift") or "",
+        "reportTime": "",
+        "startDate": job.get("startDate") or "",
+        "contract": "",
+        "drugFree": False,
+        "qualifications": job.get("projectDescription") or "",
+        "reportInstructions": job.get("applicationInstructions") or "",
+        "foreman": "",
+        "nationwide": True,
+        "originatingLocal": str(job.get("originatingLocal") or ""),
+        "jurisdictionLocal": str(job.get("jurisdictionLocal") or ""),
+        "otRate": blank_num(job.get("otRate")),
+        "dtRate": blank_num(job.get("dtRate")),
+        "perDiem": blank_num(job.get("perDiem")),
+        "perDiemPeriod": job.get("perDiemPeriod") or "",
+        "lodging": job.get("lodging") or "",
+        "travel": job.get("travel") or "",
+        "bonuses": job.get("bonuses") or "",
+        "weeklyHours": hours,
+        "weekends": job.get("weekends") or "",
+        "duration": job.get("duration") or "",
+        "contact": job.get("contact") or "",
+        "sourceUrls": job.get("sourceUrls") or [],
+        "postingDate": job.get("postingDate") or "",
+        "lastVerified": job.get("lastVerified") or "",
+        "listingStatus": job.get("status") or "",
+        "verification": job.get("verification") or "",
+    }
+
+
+def eligible(job):
+    if job.get("status") != "active":
+        return False
+    if job.get("verification") not in ALLOWED:
+        return False
+    if not job.get("sourceUrls"):
+        return False
+    if not str(job.get("originatingLocal") or "").strip():
+        return False
+    if not str(job.get("jurisdictionLocal") or "").strip():
+        return False
+    if str(job.get("originatingLocal")) == "469" and str(job.get("state") or "").upper() == "AZ":
+        return False
+    return True
+
+
+def main():
+    seen = set()
+    active = []
+    history = []
+    locals_by_number = {}
+    leads = []
+    needed = []
+    for name in REGIONS:
+        packet = load(name)
+        for local in packet.get("locals") or []:
+            number = str(local.get("local") or "").strip()
+            if number:
+                locals_by_number[number] = local
+        leads.extend(packet.get("unverifiedLeads") or [])
+        needed.extend(packet.get("sourcesStillNeeded") or [])
+        for job in packet.get("jobs") or []:
+            if job.get("status") in {"filled", "expired", "canceled"}:
+                history.append(job)
+                continue
+            if not eligible(job):
+                leads.append({
+                    "contractor": job.get("contractor") or "",
+                    "project": job.get("project") or "",
+                    "city": job.get("city") or "",
+                    "state": job.get("state") or "",
+                    "sourceUrl": (job.get("sourceUrls") or [""])[0],
+                    "reason": job.get("verification") or "missing source or local",
+                })
+                continue
+            marker = key(job)
+            if marker in seen:
+                continue
+            seen.add(marker)
+            active.append(to_site(job))
+
+    hall_keys = local_469_keys()
+    active = [
+        job for job in active
+        if "|".join([
+            job["employer"].lower(),
+            job["site"].lower(),
+            job["city"].lower(),
+            job["state"].lower(),
+            job["jobClass"].lower(),
+        ]) not in hall_keys
+    ]
+    payload = {"updated": date.today().isoformat(), "jobs": active}
+    text = json.dumps(payload, indent=2)
+    (ROOT / "ua-jobs.json").write_text(text + "\n", encoding="utf-8")
+    (ROOT / "ua-jobs.js").write_text("window.UA_JOBS = " + text + ";\n", encoding="utf-8")
+    (ROOT / "ua-history.json").write_text(json.dumps({"jobs": history}, indent=2) + "\n", encoding="utf-8")
+    (RESEARCH / "locals.json").write_text(
+        json.dumps({"locals": list(locals_by_number.values())}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    by_state = {}
+    by_trade = {}
+    by_project = {}
+    for job in active:
+        by_state[job["state"]] = by_state.get(job["state"], 0) + 1
+        for trade in job["classifications"] or [job["jobClass"]]:
+            by_trade[trade] = by_trade.get(trade, 0) + 1
+        for tag in job["projectTags"]:
+            by_project[tag] = by_project.get(tag, 0) + 1
+    login_locals = [item["local"] for item in locals_by_number.values() if item.get("loginRequired")]
+    contact_locals = [item["local"] for item in locals_by_number.values() if item.get("contactRequired")]
+    print(f"locals researched: {len(locals_by_number)}")
+    print(f"verified active jobs: {len(active)}")
+    print(f"historical jobs: {len(history)}")
+    print(f"unverified leads: {len(leads)}")
+    print(f"sources still needed: {len(needed)}")
+    print(f"login-restricted locals: {len(login_locals)}")
+    print(f"contact-required locals: {len(contact_locals)}")
+    print("by state:", json.dumps(dict(sorted(by_state.items()))))
+    print("by trade:", json.dumps(dict(sorted(by_trade.items()))))
+    print("by project:", json.dumps(dict(sorted(by_project.items()))))
+
+
+if __name__ == "__main__":
+    main()

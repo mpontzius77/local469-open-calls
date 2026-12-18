@@ -189,6 +189,17 @@
       border-bottom: 1px solid var(--line);
     }
     input[type="search"] { flex: 1 1 15rem; min-width: 0; }
+    .toolbar select {
+      flex: 1 1 9rem;
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid #d7c6b2;
+      border-radius: 8px;
+      background: white;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 16px;
+    }
     .view-switch { display: none; }
     .showing { margin: 0; padding: 10px 12px 0; color: var(--muted); font-size: 13px; }
     .group { padding: 8px 12px 4px; }
@@ -472,7 +483,35 @@
     <select id="sort">
       <option value="nearest">Closest (when ZIP is set)</option>
       <option value="hourly">Highest listed hourly pay</option>
+      <option value="weekly">Estimated weekly straight-time</option>
+      <option value="perdiem">Highest listed per diem</option>
+      <option value="total">Highest listed weekly pay</option>
+      <option value="hours">Most listed hours</option>
+      <option value="newest">Newest posting</option>
+      <option value="lodging">Lodging listed</option>
+      <option value="verified">Last verified</option>
       <option value="incentive">Highest listed hourly incentive</option>
+    </select>
+    <label for="state-filter">State</label>
+    <select id="state-filter" aria-label="State"><option value="">Any state</option></select>
+    <label for="trade">Trade</label>
+    <select id="trade" aria-label="Trade"><option value="">Any trade</option></select>
+    <label for="project-tag">Project</label>
+    <select id="project-tag" aria-label="Project"><option value="">Any project</option></select>
+    <label for="hours-filter">Hours</label>
+    <select id="hours-filter" aria-label="Weekly hours">
+      <option value="any">Any hours</option>
+      <option value="40">40+</option>
+      <option value="50">50+</option>
+      <option value="60">60+</option>
+      <option value="70">70+</option>
+    </select>
+    <label for="shift-filter">Shift</label>
+    <select id="shift-filter" aria-label="Shift">
+      <option value="any">Any shift</option>
+      <option value="day">Day</option>
+      <option value="night">Night</option>
+      <option value="weekend">Weekends</option>
     </select>
   </div>
   <nav class="view-switch" aria-label="Results view">
@@ -501,6 +540,7 @@
   <dialog id="detail" class="detail" aria-labelledby="detail-title"></dialog>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="jobs.js"></script>
+  <script src="ua-jobs.js"></script>
   <script>
     const hourly = (n) => Number.isFinite(n) && n > 0 ? "$" + n.toFixed(2) + "/hr" : "Not listed";
     const totalHourly = (job) => job.pay > 0 && Number.isFinite(job.totalHourly) ? job.totalHourly : null;
@@ -533,6 +573,9 @@
       { id: "ss1", label: "SS1", test: /\bSS1\b/i },
     ];
     const UA_NUMBERS = { "1": "ua1", "15": "ua15", "18": "ua18", "21": "ua21", "35": "ua35", "41": "ua41", "51": "ua51", "63": "ua63", "79": "ua79" };
+    const TRADES = ["Pipefitter", "Journeyman Pipefitter", "Apprentice Pipefitter", "Combo Welder", "Pipe Welder", "Steamfitter", "Industrial Pipefitter", "Plumber", "Industrial Plumber", "HVAC/Mechanical Piping", "Refrigeration Piping", "Sprinkler Fitter", "Industrial Welder", "TIG", "MIG", "Stick", "Orbital", "Stainless Steel", "Structural", "Rig Welder", "Certified Welder", "Shop Welder", "Millwright", "Boilermaker"];
+    const PROJECTS = ["New Construction", "Industrial Construction", "Semiconductor", "Data Center", "Refinery", "LNG", "Power Plant", "Nuclear", "Manufacturing", "Pharmaceutical", "Food Processing", "Water Treatment", "Chemical Plant", "Shutdown", "Turnaround", "Maintenance", "Repair", "Fabrication Shop", "Traveling Welder", "Emergency Dispatch", "Short-Term Contract", "Long-Term Contract"];
+    const STATES = ["AL","AK","AZ","AR","CA","CO","CT","DC","DE","FL","GA","HI","IA","ID","IL","IN","KS","KY","LA","MA","MD","ME","MI","MN","MO","MS","MT","NC","ND","NE","NH","NJ","NM","NV","NY","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VA","VT","WA","WI","WV","WY"];
     let home = null;
     let map = null;
     let youMarker = null;
@@ -567,11 +610,31 @@
       return { pinned: nextPinned, unmatched: nextOff };
     }
 
+    function weeklyStraight(job) {
+      if (!(job.pay > 0) || !(job.weeklyHours > 0)) return null;
+      return job.pay * job.weeklyHours;
+    }
+
+    function listedTotal(job) {
+      const week = weeklyStraight(job);
+      if (week == null) return null;
+      if (job.perDiem > 0 && job.perDiemPeriod === "week") return week + job.perDiem;
+      return week;
+    }
+
     function sortCalls(rows, mode) {
+      const missing = (value) => value == null || value === "" ? 1 : 0;
       return [...rows].sort((a, b) => {
         const byRate = (totalHourly(b) ?? -Infinity) - (totalHourly(a) ?? -Infinity) || a.id.localeCompare(b.id);
         if (mode === "incentive") return b.incentivePerHour - a.incentivePerHour || byRate;
         if (mode === "nearest" && a.miles != null && b.miles != null) return a.miles - b.miles || byRate;
+        if (mode === "weekly") return missing(weeklyStraight(a)) - missing(weeklyStraight(b)) || (weeklyStraight(b) || 0) - (weeklyStraight(a) || 0) || byRate;
+        if (mode === "perdiem") return missing(a.perDiem) - missing(b.perDiem) || (b.perDiem || 0) - (a.perDiem || 0) || byRate;
+        if (mode === "total") return missing(listedTotal(a)) - missing(listedTotal(b)) || (listedTotal(b) || 0) - (listedTotal(a) || 0) || byRate;
+        if (mode === "hours") return missing(a.weeklyHours) - missing(b.weeklyHours) || (b.weeklyHours || 0) - (a.weeklyHours || 0) || byRate;
+        if (mode === "newest") return missing(a.postingDate) - missing(b.postingDate) || String(b.postingDate || "").localeCompare(String(a.postingDate || ""));
+        if (mode === "lodging") return missing(a.lodging) - missing(b.lodging) || String(a.lodging || "").localeCompare(String(b.lodging || ""));
+        if (mode === "verified") return missing(a.lastVerified) - missing(b.lastVerified) || String(b.lastVerified || "").localeCompare(String(a.lastVerified || ""));
         return byRate;
       });
     }
@@ -665,6 +728,25 @@
       const held = heldCerts();
       if (held.size && !certGroups(job).every((group) => group.some((id) => heldCovers(held, id)))) return false;
       if (home && job.miles != null && job.miles > maxMiles()) return false;
+      const state = document.getElementById("state-filter").value;
+      if (state && (job.state || "") !== state) return false;
+      const trade = document.getElementById("trade").value;
+      if (trade) {
+        const names = [job.jobClass].concat(job.classifications || []).join(" ");
+        if (!names.toLowerCase().includes(trade.toLowerCase())) return false;
+      }
+      const project = document.getElementById("project-tag").value;
+      if (project) {
+        const tags = (job.projectTags || []).join(" ");
+        const blob2 = [job.site, job.qualifications, tags].join(" ");
+        if (!blob2.toLowerCase().includes(project.toLowerCase())) return false;
+      }
+      const hours = document.getElementById("hours-filter").value;
+      if (hours !== "any" && !(job.weeklyHours >= Number(hours))) return false;
+      const shift = document.getElementById("shift-filter").value;
+      if (shift === "day" && !/day/i.test(job.shift || "")) return false;
+      if (shift === "night" && !/night/i.test(job.shift || "")) return false;
+      if (shift === "weekend" && !/weekend/i.test((job.shift || "") + " " + (job.weekends || "") + " " + (job.schedule || ""))) return false;
       return true;
     }
 
@@ -726,6 +808,17 @@
           ${row("Drug free", job.drugFree ? "Yes" : "Not marked")}
           ${row("Foreman", job.foreman)}
           ${row("Required certifications", certs)}
+          ${row("Originating local", job.originatingLocal ? "UA " + job.originatingLocal : "")}
+          ${row("Jurisdiction local", job.jurisdictionLocal ? "UA " + job.jurisdictionLocal : "")}
+          ${row("Per diem", job.perDiem > 0 ? "$" + Number(job.perDiem).toFixed(2) + (job.perDiemPeriod ? " per " + job.perDiemPeriod : "") : "")}
+          ${row("OT", job.otRate > 0 ? hourly(job.otRate) : "")}
+          ${row("DT", job.dtRate > 0 ? hourly(job.dtRate) : "")}
+          ${row("Weekly hours", job.weeklyHours || "")}
+          ${row("Duration", job.duration)}
+          ${row("Lodging", job.lodging)}
+          ${row("Travel", job.travel)}
+          ${row("Verification", job.verification)}
+          ${row("Last verified", job.lastVerified)}
         </dl>
         <h3>Qualifications</h3>
         <p>${escapeText(job.qualifications || "No qualifications written on the call.")}</p>
@@ -733,7 +826,9 @@
         <h3>Report instructions</h3>
         <p>${escapeText(job.reportInstructions || "No report instructions on the call.")}</p>
         ${job.unmatchedReason ? `<p class="meta">${escapeText(job.unmatchedReason)}</p>` : ""}
-        <a href="https://ualocal469.org/job-board/">Confirm with Local 469 dispatch</a>
+        ${job.nationwide
+          ? (job.sourceUrls || []).filter((url) => /^https?:\/\//i.test(url)).map((url) => `<p><a href="${escapeText(url)}">Original posting</a></p>`).join("")
+          : '<a href="https://ualocal469.org/job-board/">Confirm with Local 469 dispatch</a>'}
       `;
     }
 
@@ -998,7 +1093,8 @@
 
     async function main() {
       const data = window.JOB_DATA || await (await fetch("jobs.json")).json();
-      jobs = data.jobs;
+      const nationwide = (window.UA_JOBS && window.UA_JOBS.jobs) || [];
+      jobs = data.jobs.concat(nationwide);
       const split = splitJobs(jobs);
       pinned = split.pinned;
       unmatched = split.unmatched;
@@ -1070,6 +1166,21 @@
         document.querySelector(".compare-toggle input:not(:disabled)")?.focus();
       });
       document.getElementById("q").addEventListener("input", refresh);
+      const fill = (id, values) => {
+        const select = document.getElementById(id);
+        values.forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+        select.addEventListener("change", refresh);
+      };
+      fill("state-filter", STATES);
+      fill("trade", TRADES);
+      fill("project-tag", PROJECTS);
+      document.getElementById("hours-filter").addEventListener("change", refresh);
+      document.getElementById("shift-filter").addEventListener("change", refresh);
       document.getElementById("sort").addEventListener("change", render);
       document.getElementById("miles").addEventListener("change", refresh);
       document.getElementById("zip-form").addEventListener("submit", (event) => {

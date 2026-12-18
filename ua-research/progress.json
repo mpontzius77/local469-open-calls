@@ -1,0 +1,42 @@
+{
+  "wave": 1,
+  "updated": "2026-12-17",
+  "notes": "Local 469 member calls stay in jobs.json and refresh daily at 5:01pm Arizona time. Nationwide research is stored by region and imported into ua-jobs.json. jobsFound null means the board was not publicly readable.",
+  "regions": {
+    "northeast": {
+      "states": ["CT", "ME", "MA", "NH", "NJ", "NY", "PA", "RI", "VT"],
+      "file": "ua-research/northeast.json",
+      "status": "in_progress"
+    },
+    "southeast": {
+      "states": ["AL", "DC", "DE", "FL", "GA", "MD", "NC", "SC", "VA", "WV"],
+      "file": "ua-research/southeast.json",
+      "status": "in_progress"
+    },
+    "midwest": {
+      "states": ["IL", "IN", "IA", "MI", "MN", "OH", "WI"],
+      "file": "ua-research/midwest.json",
+      "status": "in_progress"
+    },
+    "south": {
+      "states": ["AR", "KY", "LA", "MS", "MO", "OK", "TN", "TX"],
+      "file": "ua-research/south.json",
+      "status": "in_progress"
+    },
+    "plains": {
+      "states": ["CO", "KS", "MT", "NE", "NM", "ND", "SD", "UT", "WY"],
+      "file": "ua-research/plains.json",
+      "status": "in_progress"
+    },
+    "west": {
+      "states": ["AK", "AZ", "CA", "HI", "ID", "NV", "OR", "WA"],
+      "file": "ua-research/west.json",
+      "status": "in_progress"
+    },
+    "projects": {
+      "states": ["nationwide project search, not a state assignment"],
+      "file": "ua-research/projects.json",
+      "status": "in_progress"
+    }
+  }
+}
