@@ -1,0 +1,417 @@
+{
+  "spokane|WA": {
+    "lat": 47.6589989,
+    "lng": -117.4250224,
+    "matched": "Spokane, Washington"
+  },
+  "austin|TX": {
+    "lat": 30.264979,
+    "lng": -97.746598,
+    "matched": "Austin, Texas"
+  },
+  "st. george|SC": {
+    "lat": 33.191597,
+    "lng": -80.581795,
+    "matched": "St. George, South Carolina"
+  },
+  "nashville|TN": {
+    "lat": 36.1663493,
+    "lng": -86.7790541,
+    "matched": "Nashville, Tennessee"
+  },
+  "meriden|CT": {
+    "lat": 41.537589,
+    "lng": -72.8011,
+    "matched": "Meriden, Connecticut"
+  },
+  "|MA": {
+    "lat": 42.358670324,
+    "lng": -71.718185,
+    "matched": "Massachusetts"
+  },
+  "cambridge|MA": {
+    "lat": 42.365248,
+    "lng": -71.105015,
+    "matched": "Cambridge, Massachusetts"
+  },
+  "chelsea|MA": {
+    "lat": 42.393668,
+    "lng": -71.032545,
+    "matched": "Chelsea, Massachusetts"
+  },
+  "haverhill|MA": {
+    "lat": 42.777425,
+    "lng": -71.077334,
+    "matched": "Haverhill, Massachusetts"
+  },
+  "holyoke|MA": {
+    "lat": 42.2018447,
+    "lng": -72.6219159,
+    "matched": "Holyoke, Massachusetts"
+  },
+  "syracuse|NY": {
+    "lat": 43.047945,
+    "lng": -76.147448,
+    "matched": "Syracuse, New York"
+  },
+  "|PA": {
+    "lat": 40.896511654,
+    "lng": -77.838750776,
+    "matched": "Pennsylvania"
+  },
+  "south burlington|VT": {
+    "lat": 44.4682858,
+    "lng": -73.1715938,
+    "matched": "South Burlington, Vermont"
+  },
+  "|OH": {
+    "lat": 40.413056799,
+    "lng": -82.711215186,
+    "matched": "Ohio"
+  },
+  "lima|OH": {
+    "lat": 40.742696,
+    "lng": -84.104987,
+    "matched": "Lima, Ohio"
+  },
+  "new orleans|LA": {
+    "lat": 29.9517634,
+    "lng": -90.0746168,
+    "matched": "New Orleans, Louisiana"
+  },
+  "|TX": {
+    "lat": 31.462733046,
+    "lng": -99.33305009,
+    "matched": "Texas"
+  },
+  "springfield|MO": {
+    "lat": 37.215521,
+    "lng": -93.292361,
+    "matched": "Springfield, Missouri"
+  },
+  "windsor|CO": {
+    "lat": 40.479957,
+    "lng": -104.907678,
+    "matched": "Windsor, Colorado"
+  },
+  "|CO": {
+    "lat": 38.998550562,
+    "lng": -105.547816373,
+    "matched": "Colorado"
+  },
+  "nephi|UT": {
+    "lat": 39.7100201,
+    "lng": -111.8285461,
+    "matched": "Nephi, Utah"
+  },
+  "west valley|UT": {
+    "lat": 40.69161,
+    "lng": -112.00105,
+    "matched": "West Valley, Utah"
+  },
+  "woods cross|UT": {
+    "lat": 40.8747371,
+    "lng": -111.9020245,
+    "matched": "Woods Cross, Utah"
+  },
+  "salt lake city|UT": {
+    "lat": 40.758478,
+    "lng": -111.888142,
+    "matched": "Salt Lake City, Utah"
+  },
+  "cedar city|UT": {
+    "lat": 37.677344,
+    "lng": -113.061742,
+    "matched": "Cedar City, Utah"
+  },
+  "|UT": {
+    "lat": 39.323725193,
+    "lng": -111.678248391,
+    "matched": "Utah"
+  },
+  "north salt lake|UT": {
+    "lat": 40.841841,
+    "lng": -111.9102,
+    "matched": "North Salt Lake, Utah"
+  },
+  "portland|OR": {
+    "lat": 45.516018,
+    "lng": -122.681425,
+    "matched": "Portland, Oregon"
+  },
+  "hillsboro|OR": {
+    "lat": 45.52395,
+    "lng": -122.989739,
+    "matched": "Hillsboro, Oregon"
+  },
+  "tigard|OR": {
+    "lat": 45.426438,
+    "lng": -122.766201,
+    "matched": "Tigard, Oregon"
+  },
+  "bend|OR": {
+    "lat": 44.0580883,
+    "lng": -121.3151497,
+    "matched": "Bend, Oregon"
+  },
+  "beaverton|OR": {
+    "lat": 45.4865966,
+    "lng": -122.7956134,
+    "matched": "Beaverton, Oregon"
+  },
+  "tualatin|OR": {
+    "lat": 45.379538,
+    "lng": -122.761722,
+    "matched": "Tualatin, Oregon"
+  },
+  "the dalles|OR": {
+    "lat": 45.5989745,
+    "lng": -121.1789417,
+    "matched": "The Dalles, Oregon"
+  },
+  "milwaukie|OR": {
+    "lat": 45.4455328,
+    "lng": -122.6416621,
+    "matched": "Milwaukie, Oregon"
+  },
+  "camas|WA": {
+    "lat": 45.585683,
+    "lng": -122.402642,
+    "matched": "Camas, Washington"
+  },
+  "vancouver|WA": {
+    "lat": 45.631061,
+    "lng": -122.671567,
+    "matched": "Vancouver, Washington"
+  },
+  "mcminnville|OR": {
+    "lat": 45.210028,
+    "lng": -123.192128,
+    "matched": "McMinnville, Oregon"
+  },
+  "salem|OR": {
+    "lat": 44.939016,
+    "lng": -123.039307,
+    "matched": "Salem, Oregon"
+  },
+  "canby|OR": {
+    "lat": 45.2622871,
+    "lng": -122.6921613,
+    "matched": "Canby, Oregon"
+  },
+  "|NV": {
+    "lat": 39.356482037,
+    "lng": -116.655436405,
+    "matched": "Nevada"
+  },
+  "|CA": {
+    "lat": 36.374105693,
+    "lng": -119.27023,
+    "matched": "California"
+  },
+  "|WI": {
+    "lat": 44.644833367,
+    "lng": -89.739185424,
+    "matched": "Wisconsin"
+  },
+  "|NJ": {
+    "lat": 39.613348353,
+    "lng": -74.728565,
+    "matched": "New Jersey"
+  },
+  "|KS": {
+    "lat": 38.484726713,
+    "lng": -98.380170629,
+    "matched": "Kansas"
+  },
+  "|MO": {
+    "lat": 38.367982746,
+    "lng": -92.477746617,
+    "matched": "Missouri"
+  },
+  "|IN": {
+    "lat": 39.919806964,
+    "lng": -86.281793488,
+    "matched": "Indiana"
+  },
+  "|TN": {
+    "lat": 35.843002697,
+    "lng": -86.343051177,
+    "matched": "Tennessee"
+  },
+  "|NC": {
+    "lat": 35.539344335,
+    "lng": -79.185417913,
+    "matched": "North Carolina"
+  },
+  "|MI": {
+    "lat": 44.125199834,
+    "lng": -84.1966975,
+    "matched": "Michigan"
+  },
+  "|MN": {
+    "lat": 46.348855766,
+    "lng": -94.200790583,
+    "matched": "Minnesota"
+  },
+  "|FL": {
+    "lat": 28.566044895,
+    "lng": -81.68864879,
+    "matched": "Florida"
+  },
+  "|GA": {
+    "lat": 32.648324554,
+    "lng": -83.444534401,
+    "matched": "Georgia"
+  },
+  "|MS": {
+    "lat": 32.723977799,
+    "lng": -89.657175808,
+    "matched": "Mississippi"
+  },
+  "|ND": {
+    "lat": 47.44627334,
+    "lng": -100.46938737,
+    "matched": "North Dakota"
+  },
+  "|NM": {
+    "lat": 34.421326534,
+    "lng": -106.108403845,
+    "matched": "New Mexico"
+  },
+  "|LA": {
+    "lat": 30.185846167,
+    "lng": -91.42642,
+    "matched": "Louisiana"
+  },
+  "|SD": {
+    "lat": 44.436128,
+    "lng": -100.230536743,
+    "matched": "South Dakota"
+  },
+  "winnemucca|NV": {
+    "lat": 40.9723383,
+    "lng": -117.7279389,
+    "matched": "Winnemucca, Nevada"
+  },
+  "harwood|ND": {
+    "lat": 46.981244,
+    "lng": -96.8795,
+    "matched": "Harwood, North Dakota"
+  },
+  "flint|MI": {
+    "lat": 43.00992,
+    "lng": -83.685109,
+    "matched": "Flint, Michigan"
+  },
+  "columbus|OH": {
+    "lat": 39.962762,
+    "lng": -82.996291,
+    "matched": "Columbus, Ohio"
+  },
+  "lebanon|IN": {
+    "lat": 40.048453,
+    "lng": -86.469168,
+    "matched": "Lebanon, Indiana"
+  },
+  "holly ridge|LA": {
+    "lat": 32.4675686,
+    "lng": -91.6272453,
+    "matched": "Holly Ridge, Louisiana"
+  },
+  "vicksburg|MS": {
+    "lat": 32.348144,
+    "lng": -90.882456,
+    "matched": "Vicksburg, Mississippi"
+  },
+  "homer city|PA": {
+    "lat": 40.541166,
+    "lng": -79.160574,
+    "matched": "Homer City, Pennsylvania"
+  },
+  "santa teresa|NM": {
+    "lat": 31.851066,
+    "lng": -106.63205,
+    "matched": "Santa Teresa, New Mexico"
+  },
+  "port arthur|TX": {
+    "lat": 29.872307,
+    "lng": -93.934199,
+    "matched": "Port Arthur, Texas"
+  },
+  "juliette|GA": {
+    "lat": 33.10709,
+    "lng": -83.800005,
+    "matched": "Juliette, Georgia"
+  },
+  "fayetteville|GA": {
+    "lat": 33.4477537,
+    "lng": -84.4551265,
+    "matched": "Fayetteville, Georgia"
+  },
+  "ellenwood|GA": {
+    "lat": 33.6107442,
+    "lng": -84.285326,
+    "matched": "Ellenwood, Georgia"
+  },
+  "lithonia|GA": {
+    "lat": 33.712085,
+    "lng": -84.105776,
+    "matched": "Lithonia, Georgia"
+  },
+  "hampton|GA": {
+    "lat": 33.383374,
+    "lng": -84.283312,
+    "matched": "Hampton, Georgia"
+  },
+  "newnan|GA": {
+    "lat": 33.37438,
+    "lng": -84.799617,
+    "matched": "Newnan, Georgia"
+  },
+  "florida city|FL": {
+    "lat": 25.4505224,
+    "lng": -80.4853281,
+    "matched": "Florida City, Florida"
+  },
+  "wilson|NC": {
+    "lat": 35.731888,
+    "lng": -77.922737,
+    "matched": "Wilson, North Carolina"
+  },
+  "port washington|WI": {
+    "lat": 43.387419,
+    "lng": -87.875892,
+    "matched": "Port Washington, Wisconsin"
+  },
+  "oak ridge|TN": {
+    "lat": 36.0152413,
+    "lng": -84.265169,
+    "matched": "Oak Ridge, Tennessee"
+  },
+  "chattanooga|TN": {
+    "lat": 35.045756,
+    "lng": -85.308287,
+    "matched": "Chattanooga, Tennessee"
+  },
+  "lansing|MI": {
+    "lat": 42.733625,
+    "lng": -84.553927,
+    "matched": "Lansing, Michigan"
+  },
+  "lexington|KY": {
+    "lat": 38.046356,
+    "lng": -84.497021,
+    "matched": "Lexington, Kentucky"
+  },
+  "deer park|TX": {
+    "lat": 29.7000466,
+    "lng": -95.1136033,
+    "matched": "Deer Park, Texas"
+  },
+  "|WA": {
+    "lat": 47.411251843,
+    "lng": -120.556263187,
+    "matched": "Washington"
+  }
+}

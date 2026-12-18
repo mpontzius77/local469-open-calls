@@ -640,7 +640,7 @@
     }
 
     function siteKey(job) {
-      return (job.address + "|" + job.city).toLowerCase();
+      return (job.address + "|" + job.city + "|" + (job.state || "")).toLowerCase();
     }
 
     function addonLabel(amount) {

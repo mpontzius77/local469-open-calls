@@ -93,11 +93,48 @@ def blank_num(value):
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
 
 
+def place_key(city, state):
+    return f"{(city or '').strip().lower()}|{(state or '').strip().upper()}"
+
+
+def load_places():
+    path = RESEARCH / "places.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        print("skipped unreadable places.json")
+        return {}
+
+
+PLACES = load_places()
+
+
+def place_pin(job):
+    city = (job.get("city") or "").strip()
+    state = (job.get("state") or "").strip()
+    hit = PLACES.get(place_key(city, state))
+    if not hit:
+        reason = "Nationwide listing. This place could not be put on the map."
+        if not city and not state:
+            reason = "Nationwide listing. The posting did not list a city or state."
+        return None, None, False, reason
+    if city:
+        where = f"{city}, {state}".strip().strip(",")
+        reason = f"Pin is the center of {where}. The posting did not list a street."
+    else:
+        where = hit.get("matched") or state
+        reason = f"Pin is the center of {where}. The posting did not list a city."
+    return hit["lat"], hit["lng"], True, reason
+
+
 def to_site(job):
     wage = blank_num(job.get("baseWage"))
     hours = blank_num(job.get("weeklyHours"))
     classes = [c for c in job.get("classifications") or [] if c]
     title = job.get("title") or (classes[0] if classes else "UA call")
+    lat, lng, mapped, reason = place_pin(job)
     return {
         "id": job.get("id") or "",
         "employer": job.get("contractor") or "",
@@ -112,10 +149,10 @@ def to_site(job):
         "city": job.get("city") or "",
         "state": job.get("state") or "",
         "zip": "",
-        "lat": None,
-        "lng": None,
-        "mapped": False,
-        "unmatchedReason": "Nationwide listing. Distance is not pinned until a street address is published.",
+        "lat": lat,
+        "lng": lng,
+        "mapped": mapped,
+        "unmatchedReason": reason,
         "pay": wage or 0,
         "scale": None,
         "incentivePerHour": blank_num(job.get("shiftDifferential")) or 0,
