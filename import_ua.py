@@ -199,7 +199,10 @@ def main():
         leads.extend(packet.get("unverifiedLeads") or [])
         needed.extend(packet.get("sourcesStillNeeded") or [])
         for job in packet.get("jobs") or []:
-            if name != "manpower.json" and manpower_table_copy(job):
+            if name != "manpower.json" and (
+                manpower_table_copy(job)
+                or (national_posting(job) and not str(job.get("originatingLocal") or "").strip())
+            ):
                 continue
             if job.get("status") in {"filled", "expired", "canceled"}:
                 history.append(job)

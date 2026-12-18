@@ -48,7 +48,10 @@
     "projects": {
       "states": ["nationwide project search, not a state assignment"],
       "file": "ua-research/projects.json",
-      "status": "in_progress"
+      "status": "imported",
+      "activeJobs": 0,
+      "unverifiedLeads": 21,
+      "note": "22 records were already on a hall list or the national manpower board. The national board does not name a local, so those rows were not copied onto a guessed local. Local 469 recruiting pages were not copied over the dispatch calls. 21 leads still have no confirmed local."
     },
     "manpower": {
       "states": ["UA national manpower board only. Do not research state halls."],
