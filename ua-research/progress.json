@@ -67,7 +67,7 @@
     "import": {
       "states": ["imports eligible jobs into ua-jobs.json"],
       "file": "ua-jobs.json",
-      "status": "in_progress"
+      "status": "imported"
     }
   }
 }
