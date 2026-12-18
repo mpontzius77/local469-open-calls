@@ -811,6 +811,48 @@
       "status": "expired",
       "verification": "Officially Verified",
       "notes": "Taken from the UA Local 354 out-of-town sheet dated 2026-04-01, which was still the file linked on the local site on 2026-12-17. No start date was printed. Status treats the printed duration as running from that sheet date. National pension, local pension, annuity, and health-and-welfare figures on the sheet are not recorded as wages or per diem."
+    },
+    {
+      "id": "ua-230-university-mechanical",
+      "title": "Journeyman pipefitter",
+      "classifications": [
+        "Journeyman Pipefitter"
+      ],
+      "contractor": "University Mechanical",
+      "project": "",
+      "projectDescription": "List call for one journeyman pipefitter.",
+      "projectTags": [],
+      "city": "San Diego / Imperial",
+      "state": "CA",
+      "originatingLocal": "230",
+      "jurisdictionLocal": "230",
+      "workersNeeded": 1,
+      "baseWage": null,
+      "otRate": null,
+      "dtRate": null,
+      "perDiem": null,
+      "perDiemPeriod": "",
+      "lodging": "",
+      "travel": "",
+      "bonuses": "",
+      "shiftDifferential": null,
+      "weeklyHours": null,
+      "schedule": "",
+      "shift": "",
+      "weekends": "",
+      "duration": "",
+      "startDate": "2026-12-17",
+      "applicationInstructions": "Dispatch in person at the hall, 7:00 to 11:30 am. Drug and alcohol screening.",
+      "contact": "",
+      "sourceUrls": [
+        "https://board.uniontoolbox.com/",
+        "https://www.ualocal230.org/contractors/local230manpower/"
+      ],
+      "postingDate": "2026-12-17",
+      "lastVerified": "2026-12-17",
+      "status": "filled",
+      "verification": "Third-Party Verified",
+      "notes": "The hall did not post hours. Union Toolbox displayed an assumed 5x8 week; that assumption is not recorded as the schedule. Local 230's public manpower page on 2026-12-17 said this University Mechanical list call was filled and there were no open requests for December 18."
     }
   ]
 }

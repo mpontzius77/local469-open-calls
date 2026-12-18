@@ -43,7 +43,11 @@
     "west": {
       "states": ["AK", "AZ", "CA", "HI", "ID", "NV", "OR", "WA"],
       "file": "ua-research/west.json",
-      "status": "in_progress"
+      "status": "imported",
+      "locals": 42,
+      "activeJobs": 164,
+      "loginRestricted": 9,
+      "note": "58 Local 290 open calls, 1 Local 525 shop call, and 105 Local 525 travel cards are on the list. The travel cards name a state and not a city or jurisdiction local. 14 repeated cards were collapsed. Thacker Pass and Intel Ronler stay on the national board. Local 469 calls were not copied. Local 230's public board showed the University Mechanical call filled."
     },
     "projects": {
       "states": ["nationwide project search, not a state assignment"],

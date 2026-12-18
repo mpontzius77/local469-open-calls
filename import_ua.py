@@ -62,7 +62,10 @@ def key(job):
     needed = job.get("workersNeeded")
     wage_part = str(wage) if isinstance(wage, (int, float)) and not isinstance(wage, bool) else ""
     needed_part = str(needed) if isinstance(needed, int) and not isinstance(needed, bool) else ""
-    return base + "|" + wage_part + "|" + needed_part
+    duration = ""
+    if str(job.get("id") or "").startswith("ua-525-travel"):
+        duration = "|" + (job.get("duration") or "").strip().lower()
+    return base + "|" + wage_part + "|" + needed_part + duration
 
 
 def local_469_keys():
@@ -175,7 +178,9 @@ def eligible(job):
     originating = str(job.get("originatingLocal") or "").strip()
     jurisdiction = str(job.get("jurisdictionLocal") or "").strip()
     if not (originating and jurisdiction):
-        if not (national_posting(job) and job.get("verification") == "Officially Verified"):
+        official_local = originating.isdigit() and job.get("verification") == "Officially Verified"
+        official_national = national_posting(job) and job.get("verification") == "Officially Verified"
+        if not (official_local or official_national):
             return False
     if originating == "469" and str(job.get("state") or "").upper() == "AZ":
         return False
