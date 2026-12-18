@@ -58,7 +58,11 @@ def key(job):
     ) + "|" + classes
     if national_posting(job):
         return base + "|" + (manpower_number(job) or job.get("id") or "")
-    return base
+    wage = job.get("baseWage")
+    needed = job.get("workersNeeded")
+    wage_part = str(wage) if isinstance(wage, (int, float)) and not isinstance(wage, bool) else ""
+    needed_part = str(needed) if isinstance(needed, int) and not isinstance(needed, bool) else ""
+    return base + "|" + wage_part + "|" + needed_part
 
 
 def local_469_keys():

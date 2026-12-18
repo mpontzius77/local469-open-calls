@@ -6,7 +6,11 @@
     "northeast": {
       "states": ["CT", "ME", "MA", "NH", "NJ", "NY", "PA", "RI", "VT"],
       "file": "ua-research/northeast.json",
-      "status": "in_progress"
+      "status": "imported",
+      "locals": 40,
+      "activeJobs": 16,
+      "loginRestricted": 26,
+      "note": "Local 354's April 1, 2026 out-of-town sheet has 25 calls. 19 are past the printed duration and stay in history. Six are still inside that duration. Welder stays Welder. Apprentice application windows are included as local notices."
     },
     "southeast": {
       "states": ["AL", "DC", "DE", "FL", "GA", "MD", "NC", "SC", "VA", "WV"],
