@@ -24,7 +24,11 @@
     "midwest": {
       "states": ["IL", "IN", "IA", "MI", "MN", "OH", "WI"],
       "file": "ua-research/midwest.json",
-      "status": "in_progress"
+      "status": "imported",
+      "locals": 65,
+      "activeJobs": 4,
+      "loginRestricted": 5,
+      "note": "Four Local 776 auction calls are on the list. Seven national manpower rows were not copied. Local 50's public work page listed no calls. Locals 42, 98, 157, 434, and 597 require login. Fifteen recruiting notices stayed leads."
     },
     "south": {
       "states": ["AR", "KY", "LA", "MS", "MO", "OK", "TN", "TX"],
