@@ -29,7 +29,11 @@
     "south": {
       "states": ["AR", "KY", "LA", "MS", "MO", "OK", "TN", "TX"],
       "file": "ua-research/south.json",
-      "status": "in_progress"
+      "status": "imported",
+      "locals": 40,
+      "activeJobs": 8,
+      "loginRestricted": 1,
+      "note": "Eight hall calls are on the list: Local 60 in New Orleans, two Local 211 HVAC calls, and five Local 178 Springfield listings. Six national manpower rows were not copied. Local 798's December 17 dispatch sheet listed no jobs. Local 533's news is behind a login."
     },
     "plains": {
       "states": ["CO", "KS", "MT", "NE", "NM", "ND", "SD", "UT", "WY"],

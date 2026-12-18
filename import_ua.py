@@ -157,6 +157,35 @@ def to_site(job):
     }
 
 
+def leaf_urls(job):
+    urls = set()
+    for url in job.get("sourceUrls") or []:
+        if not url:
+            continue
+        urls.add(url.rstrip("/").lower().replace("://www.", "://"))
+    leaves = set()
+    for url in urls:
+        if any(other != url and other.startswith(url) for other in urls):
+            continue
+        leaves.add(url)
+    return leaves
+
+
+def separate_posting(previous, job):
+    same_title = (previous.get("title") or "").strip().lower() == (job.get("title") or "").strip().lower()
+    if same_title:
+        return False
+    previous_urls = leaf_urls(previous)
+    job_urls = leaf_urls(job)
+    def unnamed(item):
+        return not any((item.get(field) or "").strip() for field in ("contractor", "project", "city"))
+    if previous_urls & job_urls:
+        return unnamed(previous) and unnamed(job)
+    if previous_urls != job_urls and not (job_urls <= previous_urls or previous_urls <= job_urls):
+        return True
+    return unnamed(previous) and unnamed(job)
+
+
 def national_posting(job):
     return any("ua.org/manpower-postings" in (url or "") for url in (job.get("sourceUrls") or []))
 
@@ -188,7 +217,7 @@ def eligible(job):
 
 
 def main():
-    seen = set()
+    seen = {}
     seen_ids = set()
     active = []
     history = []
@@ -224,9 +253,15 @@ def main():
                 continue
             marker = key(job)
             job_id = job.get("id") or ""
-            if marker in seen or (job_id and job_id in seen_ids):
+            if job_id and job_id in seen_ids:
                 continue
-            seen.add(marker)
+            if marker in seen and not separate_posting(seen[marker], job):
+                continue
+            if marker in seen:
+                marker = marker + "|" + job_id
+                if marker in seen:
+                    continue
+            seen[marker] = job
             if job_id:
                 seen_ids.add(job_id)
             active.append(to_site(job))
