@@ -627,6 +627,7 @@
     let youMarker = null;
     let markers = new Map();
     let pinned = [];
+    let aside = [];
     let unmatched = [];
     let jobs = [];
     let selectedId = null;
@@ -641,8 +642,16 @@
       return 3958.7613 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    function showOnMap(job) {
+      if (!job.mapped || job.lat == null) return false;
+      if (jobUnions(job).includes("469")) return true;
+      if (job.perDiem > 0 || job.incentivePerHour > 0) return true;
+      return /incentive|over scale|per diem/i.test(job.bonuses || "");
+    }
+
     function splitJobs(list) {
       const nextPinned = [];
+      const nextAside = [];
       const nextOff = [];
       for (const job of list) {
         if (!job.mapped || job.lat == null) {
@@ -651,9 +660,10 @@
           continue;
         }
         job.miles = home ? milesBetween(home.lat, home.lng, job.lat, job.lng) : null;
-        nextPinned.push(job);
+        if (showOnMap(job)) nextPinned.push(job);
+        else nextAside.push(job);
       }
-      return { pinned: nextPinned, unmatched: nextOff };
+      return { pinned: nextPinned, aside: nextAside, unmatched: nextOff };
     }
 
     function weeklyStraight(job) {
@@ -844,7 +854,7 @@
     }
 
     function detailHtml(job) {
-      const siblings = jobs.filter((other) => other.mapped && siteKey(other) === siteKey(job) && other.id !== job.id);
+      const siblings = jobs.filter((other) => showOnMap(other) && siteKey(other) === siteKey(job) && other.id !== job.id);
       const picks = siblings.length ? `<div class="siblings">
           ${siblings.map((other) => `<button type="button" data-id="${escapeText(other.id)}">#${escapeText(other.id)} ${escapeText(other.jobClass)}</button>`).join("")}
         </div>` : "";
@@ -1026,24 +1036,29 @@
     function render() {
       const mode = document.getElementById("sort").value;
       const visible = sortCalls(pinned.filter(passes), mode);
+      const asideRows = sortCalls(aside.filter(passes), mode);
       const off = sortCalls(unmatched.filter(passes), mode);
       const remote = off.filter(isRemote);
       const unresolved = off.filter((job) => !isRemote(job));
       const list = document.getElementById("list");
-      const fold = (title, rows) => rows.length ? `
+      const fold = (title, rows, withReason) => rows.length ? `
         <details class="fold">
           <summary>${title} (${rows.length})</summary>
-          <div class="inner">${rows.map((job) => callHtml(job) + `<p class="meta">${escapeText(job.unmatchedReason)} ${escapeText(job.fullAddress)}</p>`).join("")}</div>
+          <div class="inner">${rows.map((job) => callHtml(job) + (withReason ? `<p class="meta">${escapeText(job.unmatchedReason)} ${escapeText(job.fullAddress)}</p>` : "")).join("")}</div>
         </details>` : "";
+      const mainEmpty = visible.length || asideRows.length || off.length
+        ? ""
+        : "<p class='meta'>No calls match these filters.</p>";
       list.innerHTML = `<section class="group">
-          ${visible.map(callHtml).join("") || (off.length ? "" : "<p class='meta'>No calls match these filters.</p>")}
+          ${visible.map(callHtml).join("") || mainEmpty}
         </section>
-        ${fold("Remote jobs", remote)}
-        ${fold("Address not on the map", unresolved)}`;
+        ${fold("Other calls, off the map for now", asideRows, false)}
+        ${fold("Remote jobs", remote, true)}
+        ${fold("Address not on the map", unresolved, true)}`;
       const order = mode === "nearest"
         ? (home ? "Closest to " + home.label + " first." : "Highest listed hourly pay first until you set a ZIP.")
         : (mode === "incentive" ? "Highest listed hourly incentive first." : "Highest listed hourly pay first.");
-      const total = visible.length + off.length;
+      const total = visible.length + asideRows.length + off.length;
       document.getElementById("showing").textContent = `${total} ${total === 1 ? "call" : "calls"}. ${order}`;
       syncComparison();
     }
@@ -1120,6 +1135,7 @@
       home = next;
       const split = splitJobs(jobs);
       pinned = split.pinned;
+      aside = split.aside;
       unmatched = split.unmatched;
       const status = document.getElementById("zip-status");
       status.className = "";
@@ -1172,6 +1188,7 @@
       jobs = data.jobs.concat(nationwide);
       const split = splitJobs(jobs);
       pinned = split.pinned;
+      aside = split.aside;
       unmatched = split.unmatched;
       document.getElementById("asof").textContent = data.captured ? "Open calls as of " + data.captured + "." : "";
       document.getElementById("stat-calls").textContent = jobs.length;
