@@ -11,7 +11,11 @@
     "southeast": {
       "states": ["AL", "DC", "DE", "FL", "GA", "MD", "NC", "SC", "VA", "WV"],
       "file": "ua-research/southeast.json",
-      "status": "in_progress"
+      "status": "halls_recorded",
+      "locals": 37,
+      "activeJobs": 0,
+      "loginRestricted": 17,
+      "note": "No public call board could be read. jobsFound is null, not zero. North Carolina has no hall in the UA directory. Locals 5 and 602 are recorded under Maryland."
     },
     "midwest": {
       "states": ["IL", "IN", "IA", "MI", "MN", "OH", "WI"],
