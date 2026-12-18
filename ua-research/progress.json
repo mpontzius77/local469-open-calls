@@ -90,7 +90,10 @@
     "verification": {
       "states": ["reviews every research file; does not collect new states"],
       "file": "ua-research/verification.json",
-      "status": "in_progress"
+      "status": "reviewed",
+      "accepted": 115,
+      "rejected": 295,
+      "note": "National manpower rows stay on the list even though the board names no local. Local 525 travel cards stay because Local 525 is named and the destination local is not. Expired calls, unconfirmed leads, and duplicate project copies stay off the open list."
     },
     "import": {
       "states": ["imports eligible jobs into ua-jobs.json"],

@@ -1,0 +1,2087 @@
+{
+  "checkedAt": "2026-12-17T17:22:33",
+  "filesReady": [
+    "aggregators.json",
+    "locals.json",
+    "manpower.json",
+    "midwest.json",
+    "northeast.json",
+    "plains.json",
+    "projects.json",
+    "south.json",
+    "southeast.json",
+    "toolbox.json",
+    "west.json"
+  ],
+  "filesEmpty": [],
+  "accepted": [
+    "ua-211-cti-hvac-deer-park",
+    "ua-776-gem-fabshop",
+    "ua-776-upland-lima-dc-nights",
+    "ua-776-nooter-lima-dc",
+    "ua-776-upland-lima-dc-days",
+    "ua-354-wa-spokane-pipefitter-4",
+    "ua-354-wa-spokane-welder-2",
+    "ua-354-wa-spokane-welder-2-4719",
+    "ua-354-tx-austin-welder-7",
+    "ua-354-sc-st-george-pipefitter-10",
+    "ua-354-tn-nashville-plumber-12",
+    "ua-777-jatc-apprentice-2026",
+    "ua-12-harvard-steamfitter",
+    "ua-12-cambridge-housing-plumber",
+    "ua-12-mwra-chelsea",
+    "ua-12-haverhill-inspector",
+    "ua-104-apprentice-2027",
+    "ua-81-apprentice-2027",
+    "ua-449-hvacr-technicians",
+    "ua-520-experienced-trades",
+    "ua-693-open-interviews",
+    "ua-208-imd-windsor-ss-tig",
+    "ua-208-kiewit-welders",
+    "ua-140-plumber-khi-udot-nephi",
+    "ua-140-plumber-pc-west-valley-hospital",
+    "ua-140-pipefitter-pipefab-woods-cross",
+    "ua-140-pipefitter-ab-west-high",
+    "ua-140-pipefitter-acco-ampac-cedar-city",
+    "ua-140-welder-commercial-shop",
+    "ua-140-welder-brinderson-chevron",
+    "ua-140-welder-pipefab-woods-cross",
+    "ua-140-apprentice-pc-shop-slc",
+    "ua-140-apprentice-ab-west-high",
+    "ua-140-apprentice-pc-west-valley-hospital",
+    "ua-140-hvac-daikin",
+    "ua-140-hvac-carrier",
+    "ua-140-hvac-west-tech",
+    "ua-140-hvac-zion-engineering",
+    "ua-140-hvac-ums",
+    "ua-140-hvac-southland",
+    "ua-140-hvac-khi",
+    "ua-140-hvac-bcs",
+    "ua-469-intel-semiconductor",
+    "ua-469-tsmc-semiconductor",
+    "ua-60-new-orleans-pipe-trades",
+    "ua-211-hvac-chiller",
+    "ua-211-hvac-commercial",
+    "ua-178-hvac-commercial-industrial",
+    "ua-178-commercial-plumber",
+    "ua-178-residential-commercial-plumber",
+    "ua-178-hvac-service-tech",
+    "ua-178-service-plumber",
+    "ua-43-chattanooga-tig",
+    "ua-230-university-mechanical",
+    "ua-333-lansing-plumbing",
+    "ua-452-lexington-university",
+    "ua-290-71730",
+    "ua-290-72097",
+    "ua-290-72179",
+    "ua-290-72181",
+    "ua-290-72061",
+    "ua-290-71866",
+    "ua-290-72206",
+    "ua-290-71926",
+    "ua-290-72115",
+    "ua-290-71535",
+    "ua-290-72158",
+    "ua-290-71779",
+    "ua-290-71811",
+    "ua-290-72075",
+    "ua-290-72287",
+    "ua-290-72271",
+    "ua-290-72107",
+    "ua-290-72216",
+    "ua-290-72108",
+    "ua-290-71750",
+    "ua-290-71774",
+    "ua-290-71810",
+    "ua-290-71785",
+    "ua-290-72263",
+    "ua-290-72050",
+    "ua-290-72114",
+    "ua-290-72150",
+    "ua-290-71965",
+    "ua-290-71977",
+    "ua-290-72074",
+    "ua-290-72152",
+    "ua-290-71885",
+    "ua-290-72151",
+    "ua-290-72073",
+    "ua-290-72278",
+    "ua-290-72223",
+    "ua-290-72170",
+    "ua-290-72249",
+    "ua-290-72154",
+    "ua-290-72221",
+    "ua-290-72272",
+    "ua-290-72277",
+    "ua-290-72174",
+    "ua-290-72285",
+    "ua-290-72284",
+    "ua-290-72248",
+    "ua-290-cascade-general",
+    "ua-290-72134",
+    "ua-290-72295",
+    "ua-290-72283",
+    "ua-290-72284-2",
+    "ua-290-72168",
+    "ua-290-72106",
+    "ua-290-72279",
+    "ua-290-72105",
+    "ua-290-71122",
+    "ua-290-71321",
+    "ua-290-70944",
+    "ua-525-bombard-plumber"
+  ],
+  "rejected": [
+    {
+      "lead": "Astrion — Pipefitter apprentice, Arnold AFB",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "B&D Industries — Journeyman plumber",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Constellation — Apprentice plumber",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Enerfab — Mechanical construction manager, data centers",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "J.F. Ahern Co. — Boiler technician",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Merck / MSD — Pipefitter, Rahway",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Municipality of Anchorage — Journeyman certified plumber, facility maintenance",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "P1 Service — HVAC service technician",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "P1 Service — HVAC tradesman",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Rice Lake Construction / Water Resources Group — Union pipefitters and plumbers, water and wastewater construction",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "SPS Companies, Fire Protection Division / Pipe Fabricators — Warehouse production, fire-protection pipe fabrication",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Siemens — Union HVAC mechanical equipment serviceman",
+      "file": "aggregators.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Siemens — Union HVAC service journeyman, Richmond branch",
+      "file": "aggregators.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Siemens — Union HVAC service journeyman, chiller or HVAC mechanic",
+      "file": "aggregators.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "The Schebler Company — Journeyman HVAC service technician",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "United Association National Pension Fund — Senior accountant",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "University of Montana Facilities Services — HVAC technician",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "University of Montana Housing — HVAC journeyman",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "University of Montana Housing — Journeyman plumber",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "University of Washington — Commercial plumber, UW Medical Center Montlake",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "WECTEC Staffing Services / Westinghouse — Field orbital welder, Brunswick nuclear outage",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "WECTEC Staffing Services / Westinghouse — Pipe fitter for the Brunswick spring outage",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Washington State University — Plumber, pipefitter, steamfitter, or fire sprinkler fitter",
+      "file": "aggregators.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "id": "ua-mp-1357-plumber-local-new-orleans-work",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1491-pipefitter-jb-henderson-project-miner",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1638-welder-homer-city",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1639-instrument-technician-homer-city",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1640-welder-homer-city",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1643-welder-vantage-light-house",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1644-steamfitter-vantage-light-house",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1645-pipefitter-vantage-light-house",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1648-plumber-jb-henderson-project-miner",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1658-welder-fpi-mech-johnson-and-johnson",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1702-plumber-qts-fayetteville",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1704-welder-turkey-point-nuclear",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1705-pipefitter-turkey-point-nuclear",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1706-pipefitter-plant-yates",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1708-pipefitter-equinix-at-10x",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1709-pipefitter-equinix-at-11x",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1710-pipefitter-mod-shop",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1711-pipefitter-kevlar",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1714-pipefitter-dc-4-freedom",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1715-pipefitter-dc-5-freedom",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1716-pipefitter-dc-7-freedom",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1720-welder-plant-scherer",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1721-pipefitter-plant-scherer",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1727-pipefitter-port-arthur-lng",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1728-pipefitter-data-center-lebanon",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1742-pipefitter-homer-city",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1752-pipefitter-powerhouse",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1753-welder-powerhouse",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1755-pipefitter-meta-10x",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1762-welder-eli-lilly-lp1",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1768-plumber-childrens-hospital",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1816-pipefitter-gm-shutdown",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1828-steamfitter-intel-ronler-acres",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1829-pipefitter-polaris-forge-2",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1830-pipefitter-polaris-forge-2",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1831-welder-thacker-pass-lithium-mine",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-1832-pipefitter-thacker-pass-lithium-mine",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-833-welder-apollo-fab-shop",
+      "file": "manpower.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Akron, Canton, and Youngstown area form",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 120 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 162 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 168 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 189 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 392 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 396 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 42 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 495 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 50 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 55 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 577 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 669 — Sprinkler fitters throughout Ohio",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 776 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Local 94 recruiting",
+      "file": "midwest.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "id": "ua-mp-childrens-columbus",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-data-center-lebanon",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-eli-lilly-lp1-lebanon",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-gm-shutdown-flint",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-vantage-port-washington-pipefitter",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-vantage-port-washington-steamfitter",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-mp-vantage-port-washington-welder",
+      "file": "midwest.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Water Operations Plumber",
+      "file": "northeast.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "id": "ua-354-al-birmingham-welder-20",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-ca-lompoc-pipefitter-20",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-il-robinson-pipefitter-7",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-in-columbia-city-welder-14",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-in-gary-pipefitter-20",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-in-gary-welder-25",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-mn-mt-iron-pipefitter-9",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-mn-nashwauk-pipefitter-4",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-mn-nashwauk-welder-11",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-mo-lathrop-pipefitter-6",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-mo-lathrop-welder-6",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-nd-harwood-plumber-3",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-nh-seabrook-pipefitter-5",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-nh-seabrook-welder-5",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-nv-fallon-pipefitter-4",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-ny-malta-pipefitter-10",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-oh-columbus-pipefitter-7",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-oh-columbus-pipefitter-8",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "id": "ua-354-oh-columbus-welder-35",
+      "file": "northeast.json",
+      "reason": "expired"
+    },
+    {
+      "lead": "A&B — West High",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "lead": "DC-4 FREEDOM",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "DC-5 FREEDOM",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "DC-7 FREEDOM",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Data Center Lebanon",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Eli Lilly LP1",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Equinix AT-10X",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Equinix AT-11X",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "FPI Mech — Johnson & Johnson",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Homer City",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "KHI — UDOT",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "lead": "Kevlar",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Local New Orleans Work",
+      "file": "projects.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "MOD shop",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Meta 10x",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "P.C. — West Valley Hospital",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "lead": "Plant Scherer",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Plant Yates",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "QTS Fayetteville",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Turkey Point nuclear",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Vantage Lighthouse",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-140-ampac-cedar-city-pipefitter",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-140-chevron-nsl-welder",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-140-commercial-shop-welder",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-140-pipe-fab-woods-cross-pipefitter",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-140-pipe-fab-woods-cross-welder",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-189-childrens-hospital-columbus-plumber",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-208-imd-windsor-tig",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-208-kiewit-welders",
+      "file": "projects.json",
+      "reason": "duplicate of another file"
+    },
+    {
+      "id": "ua-211-port-arthur-lng-pipefitter",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-290-intel-ronler-acres-steamfitter",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-300-polaris-forge-2-pipefitter-2mo",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-300-polaris-forge-2-pipefitter-5wk",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-350-thacker-pass-pipefitter",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-350-thacker-pass-welder",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-370-gm-shutdown-flint-pipefitter",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-412-project-miner-pipefitter",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-412-project-miner-plumber",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-619-powerhouse-vicksburg-pipefitter",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-619-powerhouse-vicksburg-welder",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-718-apollo-fab-oak-ridge-welder",
+      "file": "projects.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-nat-meta-10x-holly-ridge",
+      "file": "south.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-nat-new-orleans-plumber",
+      "file": "south.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-nat-oak-ridge-apollo-fab",
+      "file": "south.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-nat-port-arthur-lng",
+      "file": "south.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-nat-vicksburg-powerhouse-pipefitter",
+      "file": "south.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-nat-vicksburg-powerhouse-welder",
+      "file": "south.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Plumbers and Pipefitters 625 apprenticeship",
+      "file": "southeast.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Plumbers and Pipefitters UA Local 760 apprenticeship",
+      "file": "southeast.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Plumbers and Steamfitters UA Local 119 apprenticeship training",
+      "file": "southeast.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Anchorage commercial construction and remodel",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Atlanta pipefitter and combo welder jobs",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "BKI — BKI Fab Shop",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "BKI — SML2 Data Center",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Buffalo commercial, industrial, and residential work",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Calumet Refinery Shutdown",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Columbus and central Ohio projects",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Day & Zimmermann — Hatch outage",
+      "file": "toolbox.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Day & Zimmermann — River Bend Nuclear Power Station outage",
+      "file": "toolbox.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Gas pipelines being built or approved",
+      "file": "toolbox.json",
+      "reason": "unverified affiliation"
+    },
+    {
+      "lead": "Greater Cincinnati pipe, plumbing, and HVAC work",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Harwood Data Center",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Mesabi Metallics",
+      "file": "toolbox.json",
+      "reason": "expired"
+    },
+    {
+      "lead": "Metro Detroit HVAC/R service",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Metro Detroit commercial plumbing",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Metro Detroit industrial, commercial, and data center work",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Micron Technology — Micron expansion",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Northwest Ohio pipefitter and welder jobs",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "Procter & Gamble Expansion",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "lead": "The Barn Data Center",
+      "file": "toolbox.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-001-ca-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-002-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-003-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-004-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-005-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-006-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-007-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-008-ca-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-009-wi-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-010-wi-steamfitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-011-wi-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-012-nj-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-013-ks-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-014-mo-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-015-mo-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-016-mo-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-017-mo-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-018-mo-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-019-mo-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-020-mo-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-021-mo-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-022-mo-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-023-mo-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-024-in-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-025-wa-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-026-wa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-027-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-028-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-029-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-030-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-031-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-032-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-033-oh-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-034-oh-pipefitter-refrigeration",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-035-oh-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-036-oh-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-037-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-038-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-039-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-040-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-041-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-042-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-043-tn-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-044-mo-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-045-nc-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-046-in-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-047-in-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-048-in-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-049-in-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-050-mi-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-051-wa-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-052-wa-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-053-wa-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-054-wa-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-055-wa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-056-wa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-057-wa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-058-pa-instrument-technician",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-059-pa-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-060-pa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-061-pa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-062-pa-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-063-mi-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-064-mi-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-065-mn-hvacr",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-066-mn-hvacr",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-067-mn-hvacr",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-068-mn-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-069-fl-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-070-ut-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-071-tn-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-072-fl-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-073-in-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-074-mi-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-075-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-076-tx-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-077-ms-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-078-ms-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-079-nd-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-080-nd-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-081-nm-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-082-nm-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-083-tx-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-084-tx-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-085-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-086-ga-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-087-ga-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-088-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-089-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-090-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-091-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-092-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-093-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-094-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-095-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-096-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-097-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-098-ga-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-099-ga-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-100-ga-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-101-ga-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-102-ga-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-103-ga-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-104-ga-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-105-ga-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-106-la-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-107-la-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-108-tx-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-109-tx-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-110-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-111-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-112-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-113-oh-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-114-sd-hvacr",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-115-ga-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-116-la-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-117-la-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-118-la-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-525-travel-119-ga-plumber",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-national-1828-intel-ronler-steamfitter",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-national-1831-thacker-pass-welder",
+      "file": "west.json",
+      "reason": "missing local"
+    },
+    {
+      "id": "ua-national-1832-thacker-pass-pipefitter",
+      "file": "west.json",
+      "reason": "missing local"
+    }
+  ],
+  "duplicates": [
+    {
+      "contractor": "imd",
+      "project": "fab shop",
+      "city": "windsor",
+      "state": "CO",
+      "ids": [
+        "ua-208-imd-windsor-ss-tig",
+        "ua-208-imd-windsor-tig"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "turkey point nuclear",
+      "city": "florida city",
+      "state": "FL",
+      "ids": [
+        "ua-mp-1705-pipefitter-turkey-point-nuclear",
+        "ua-mp-1704-welder-turkey-point-nuclear"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "plant scherer",
+      "city": "juliette",
+      "state": "GA",
+      "ids": [
+        "ua-mp-1721-pipefitter-plant-scherer",
+        "ua-mp-1720-welder-plant-scherer"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "gary",
+      "state": "IN",
+      "ids": [
+        "ua-354-in-gary-welder-25",
+        "ua-354-in-gary-pipefitter-20"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "data center lebanon",
+      "city": "lebanon",
+      "state": "IN",
+      "ids": [
+        "ua-mp-1728-pipefitter-data-center-lebanon",
+        "ua-mp-data-center-lebanon"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "meta 10x",
+      "city": "holly ridge",
+      "state": "LA",
+      "ids": [
+        "ua-mp-1755-pipefitter-meta-10x",
+        "ua-nat-meta-10x-holly-ridge"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "local new orleans work",
+      "city": "new orleans",
+      "state": "LA",
+      "ids": [
+        "ua-mp-1357-plumber-local-new-orleans-work",
+        "ua-nat-new-orleans-plumber"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "gm shutdown",
+      "city": "flint",
+      "state": "MI",
+      "ids": [
+        "ua-mp-1816-pipefitter-gm-shutdown",
+        "ua-mp-gm-shutdown-flint",
+        "ua-370-gm-shutdown-flint-pipefitter"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "nashwauk",
+      "state": "MN",
+      "ids": [
+        "ua-354-mn-nashwauk-pipefitter-4",
+        "ua-354-mn-nashwauk-welder-11"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "lathrop",
+      "state": "MO",
+      "ids": [
+        "ua-354-mo-lathrop-pipefitter-6",
+        "ua-354-mo-lathrop-welder-6"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "springfield",
+      "state": "MO",
+      "ids": [
+        "ua-178-commercial-plumber",
+        "ua-178-residential-commercial-plumber"
+      ]
+    },
+    {
+      "contractor": "ua local 178",
+      "project": "",
+      "city": "springfield",
+      "state": "MO",
+      "ids": [
+        "ua-178-hvac-commercial-industrial",
+        "ua-178-hvac-service-tech",
+        "ua-178-service-plumber"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "powerhouse",
+      "city": "vicksburg",
+      "state": "MS",
+      "ids": [
+        "ua-mp-1753-welder-powerhouse",
+        "ua-mp-1752-pipefitter-powerhouse",
+        "ua-619-powerhouse-vicksburg-pipefitter",
+        "ua-619-powerhouse-vicksburg-welder",
+        "ua-nat-vicksburg-powerhouse-welder",
+        "ua-nat-vicksburg-powerhouse-pipefitter"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "polaris forge 2",
+      "city": "harwood",
+      "state": "ND",
+      "ids": [
+        "ua-mp-1830-pipefitter-polaris-forge-2",
+        "ua-mp-1829-pipefitter-polaris-forge-2",
+        "ua-300-polaris-forge-2-pipefitter-5wk",
+        "ua-300-polaris-forge-2-pipefitter-2mo"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "seabrook",
+      "state": "NH",
+      "ids": [
+        "ua-354-nh-seabrook-pipefitter-5",
+        "ua-354-nh-seabrook-welder-5"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "jb henderson - project miner",
+      "city": "santa teresa",
+      "state": "NM",
+      "ids": [
+        "ua-mp-1648-plumber-jb-henderson-project-miner",
+        "ua-mp-1491-pipefitter-jb-henderson-project-miner"
+      ]
+    },
+    {
+      "contractor": "jb henderson",
+      "project": "project miner",
+      "city": "santa teresa",
+      "state": "NM",
+      "ids": [
+        "ua-412-project-miner-plumber",
+        "ua-412-project-miner-pipefitter"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "thacker pass lithium mine",
+      "city": "winnemucca",
+      "state": "NV",
+      "ids": [
+        "ua-mp-1832-pipefitter-thacker-pass-lithium-mine",
+        "ua-mp-1831-welder-thacker-pass-lithium-mine",
+        "ua-350-thacker-pass-pipefitter",
+        "ua-350-thacker-pass-welder",
+        "ua-national-1832-thacker-pass-pipefitter",
+        "ua-national-1831-thacker-pass-welder"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "columbus",
+      "state": "OH",
+      "ids": [
+        "ua-354-oh-columbus-pipefitter-7",
+        "ua-354-oh-columbus-pipefitter-8",
+        "ua-354-oh-columbus-welder-35"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "children's hospital",
+      "city": "columbus",
+      "state": "OH",
+      "ids": [
+        "ua-mp-1768-plumber-childrens-hospital",
+        "ua-mp-childrens-columbus",
+        "ua-189-childrens-hospital-columbus-plumber"
+      ]
+    },
+    {
+      "contractor": "upland mechanical",
+      "project": "lima data center",
+      "city": "lima",
+      "state": "OH",
+      "ids": [
+        "ua-776-upland-lima-dc-nights",
+        "ua-776-upland-lima-dc-days"
+      ]
+    },
+    {
+      "contractor": "apollo mechanical",
+      "project": "seran triton",
+      "city": "bend",
+      "state": "OR",
+      "ids": [
+        "ua-290-72206",
+        "ua-290-71926"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "intel ronler acres",
+      "city": "hillsboro",
+      "state": "OR",
+      "ids": [
+        "ua-mp-1828-steamfitter-intel-ronler-acres",
+        "ua-290-intel-ronler-acres-steamfitter",
+        "ua-national-1828-intel-ronler-steamfitter"
+      ]
+    },
+    {
+      "contractor": "apollo mechanical",
+      "project": "intel ronler acres",
+      "city": "hillsboro",
+      "state": "OR",
+      "ids": [
+        "ua-290-72097",
+        "ua-290-72179",
+        "ua-290-72181",
+        "ua-290-72061"
+      ]
+    },
+    {
+      "contractor": "charter mechanical",
+      "project": "intel ronler acres",
+      "city": "hillsboro",
+      "state": "OR",
+      "ids": [
+        "ua-290-72287",
+        "ua-290-72271",
+        "ua-290-72107",
+        "ua-290-72216",
+        "ua-290-72108",
+        "ua-290-71750",
+        "ua-290-71774",
+        "ua-290-71810",
+        "ua-290-71785"
+      ]
+    },
+    {
+      "contractor": "harder mechanical",
+      "project": "intel ronler acres",
+      "city": "hillsboro",
+      "state": "OR",
+      "ids": [
+        "ua-290-72150",
+        "ua-290-71965",
+        "ua-290-71977",
+        "ua-290-72074",
+        "ua-290-72152",
+        "ua-290-71885",
+        "ua-290-72151",
+        "ua-290-72073"
+      ]
+    },
+    {
+      "contractor": "mei",
+      "project": "intel ronler acres",
+      "city": "hillsboro",
+      "state": "OR",
+      "ids": [
+        "ua-290-72285",
+        "ua-290-72284"
+      ]
+    },
+    {
+      "contractor": "gormley plumbing",
+      "project": "mcminnville area",
+      "city": "mcminnville",
+      "state": "OR",
+      "ids": [
+        "ua-290-72283",
+        "ua-290-72284-2"
+      ]
+    },
+    {
+      "contractor": "harder mechanical",
+      "project": "milwaukie fab shop",
+      "city": "milwaukie",
+      "state": "OR",
+      "ids": [
+        "ua-290-72278",
+        "ua-290-72223",
+        "ua-290-72170"
+      ]
+    },
+    {
+      "contractor": "charter mechanical",
+      "project": "fab shop",
+      "city": "portland",
+      "state": "OR",
+      "ids": [
+        "ua-290-71779",
+        "ua-290-71811",
+        "ua-290-72075"
+      ]
+    },
+    {
+      "contractor": "harder mechanical",
+      "project": "osm fab shop",
+      "city": "portland",
+      "state": "OR",
+      "ids": [
+        "ua-290-72249",
+        "ua-290-72154"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "homer city",
+      "city": "homer city",
+      "state": "PA",
+      "ids": [
+        "ua-mp-1742-pipefitter-homer-city",
+        "ua-mp-1640-welder-homer-city",
+        "ua-mp-1639-instrument-technician-homer-city",
+        "ua-mp-1638-welder-homer-city"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "apollo fab shop",
+      "city": "oak ridge",
+      "state": "TN",
+      "ids": [
+        "ua-mp-833-welder-apollo-fab-shop",
+        "ua-718-apollo-fab-oak-ridge-welder",
+        "ua-nat-oak-ridge-apollo-fab"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "port arthur lng",
+      "city": "port arthur",
+      "state": "TX",
+      "ids": [
+        "ua-mp-1727-pipefitter-port-arthur-lng",
+        "ua-211-port-arthur-lng-pipefitter",
+        "ua-nat-port-arthur-lng"
+      ]
+    },
+    {
+      "contractor": "commercial",
+      "project": "shop",
+      "city": "",
+      "state": "UT",
+      "ids": [
+        "ua-140-welder-commercial-shop",
+        "ua-140-commercial-shop-welder"
+      ]
+    },
+    {
+      "contractor": "acco",
+      "project": "ampac",
+      "city": "cedar city",
+      "state": "UT",
+      "ids": [
+        "ua-140-pipefitter-acco-ampac-cedar-city",
+        "ua-140-ampac-cedar-city-pipefitter"
+      ]
+    },
+    {
+      "contractor": "brinderson",
+      "project": "chevron",
+      "city": "north salt lake",
+      "state": "UT",
+      "ids": [
+        "ua-140-welder-brinderson-chevron",
+        "ua-140-chevron-nsl-welder"
+      ]
+    },
+    {
+      "contractor": "a&b",
+      "project": "west high",
+      "city": "salt lake city",
+      "state": "UT",
+      "ids": [
+        "ua-140-pipefitter-ab-west-high",
+        "ua-140-apprentice-ab-west-high"
+      ]
+    },
+    {
+      "contractor": "p.c.",
+      "project": "west valley hospital",
+      "city": "west valley",
+      "state": "UT",
+      "ids": [
+        "ua-140-plumber-pc-west-valley-hospital",
+        "ua-140-apprentice-pc-west-valley-hospital"
+      ]
+    },
+    {
+      "contractor": "pipe fab",
+      "project": "shop",
+      "city": "woods cross",
+      "state": "UT",
+      "ids": [
+        "ua-140-pipefitter-pipefab-woods-cross",
+        "ua-140-welder-pipefab-woods-cross",
+        "ua-140-pipe-fab-woods-cross-pipefitter",
+        "ua-140-pipe-fab-woods-cross-welder"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "",
+      "city": "spokane",
+      "state": "WA",
+      "ids": [
+        "ua-354-wa-spokane-pipefitter-4",
+        "ua-354-wa-spokane-welder-2",
+        "ua-354-wa-spokane-welder-2-4719"
+      ]
+    },
+    {
+      "contractor": "jh kelly",
+      "project": "dl2 fab shop",
+      "city": "vancouver",
+      "state": "WA",
+      "ids": [
+        "ua-290-72272",
+        "ua-290-72277",
+        "ua-290-72174"
+      ]
+    },
+    {
+      "contractor": "",
+      "project": "vantage light house",
+      "city": "port washington",
+      "state": "WI",
+      "ids": [
+        "ua-mp-1645-pipefitter-vantage-light-house",
+        "ua-mp-1644-steamfitter-vantage-light-house",
+        "ua-mp-1643-welder-vantage-light-house",
+        "ua-mp-vantage-port-washington-pipefitter",
+        "ua-mp-vantage-port-washington-steamfitter",
+        "ua-mp-vantage-port-washington-welder"
+      ]
+    }
+  ]
+}
