@@ -1,4 +1,5 @@
 .env
+publish.log
 _*.html
 _*.py
 __pycache__/
