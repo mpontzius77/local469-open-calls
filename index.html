@@ -733,7 +733,7 @@
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const day = new Date(posted.getFullYear(), posted.getMonth(), posted.getDate());
       const daysAgo = (today - day) / 86400000;
-      return daysAgo >= 0 && daysAgo < 7;
+      return daysAgo >= 0 && daysAgo <= 7;
     }
 
     function oshaAlternativePattern() {
