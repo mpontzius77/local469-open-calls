@@ -149,6 +149,22 @@ def report_time(page: str) -> str:
     return " ".join(match.group(1).split()) if match else ""
 
 
+def posting_date(page: str) -> str:
+    """Request Date on the job order form (when the call was posted)."""
+    match = re.search(r'id="reqDate"[^>]*value="([^"]*)"', page, re.I)
+    if not match:
+        return ""
+    raw = match.group(1).strip()
+    if not raw:
+        return ""
+    for fmt in ("%m-%d-%Y", "%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return ""
+
+
 def drug_free(page: str) -> bool:
     match = re.search(r"if \('([01])' == '1'\) \{\s*\$\('#drug_free'\)", page)
     return bool(match and match.group(1) == "1")
@@ -313,6 +329,7 @@ def main() -> None:
                 "shift": shift,
                 "reportTime": report_time(page),
                 "startDate": row["startDate"],
+                "postingDate": posting_date(page),
                 "contract": "",
                 "drugFree": drug_free(page),
                 "qualifications": comment,

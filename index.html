@@ -219,7 +219,10 @@
       border-radius: 12px;
     }
     .call.inc { box-shadow: inset 4px 0 0 var(--gold); }
+    .call.recent { border: 2px solid var(--navy); }
+    .call.recent.inc { box-shadow: inset 4px 0 0 var(--gold); }
     .call.on { border-color: var(--red); box-shadow: inset 4px 0 0 var(--red); }
+    .call.recent.on { border: 2px solid var(--red); box-shadow: inset 4px 0 0 var(--red); }
     .call:hover { background: #fff8ee; }
     .call h3 { margin: 0 0 4px; font-size: 15px; }
     .call-title, .view-switch button {
@@ -371,6 +374,15 @@
       background: var(--navy);
     }
     .site-pin.incentive::before { width: 21px; height: 21px; border-color: #8a5a00; background: var(--gold); }
+    .site-pin.recent:not(.incentive)::before {
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--navy);
+      box-shadow: 0 0 0 2px white;
+    }
+    .site-pin.recent.incentive::before {
+      box-shadow: 0 0 0 2px var(--navy);
+    }
     .you-label, .mile-label, .inc-label {
       border: 0;
       border-radius: 999px;
@@ -704,6 +716,26 @@
       return "+$" + (amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2));
     }
 
+    function parsePostingDate(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return null;
+      let m = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      m = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+      if (m) return new Date(Number(m[3]), Number(m[1]) - 1, Number(m[2]));
+      return null;
+    }
+
+    function postedWithinLastWeek(job) {
+      const posted = parsePostingDate(job.postingDate);
+      if (!posted) return false;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const day = new Date(posted.getFullYear(), posted.getMonth(), posted.getDate());
+      const daysAgo = (today - day) / 86400000;
+      return daysAgo >= 0 && daysAgo < 7;
+    }
+
     function oshaAlternativePattern() {
       return /osha\s*-?\s*10\s*(?:,\s*)?(?:\/|\bor\b)\s*(?:osha\s*-?\s*)?30|osha\s*-?\s*30\s*(?:,\s*)?(?:\/|\bor\b)\s*(?:osha\s*-?\s*)?10/gi;
     }
@@ -837,7 +869,7 @@
         ? `<span class="chip gold">${addonLabel(job.incentivePerHour)}/hr</span>`
         : "";
       return `
-        <article class="call${job.incentivePerHour > 0 ? " inc" : ""}${job.id === selectedId ? " on" : ""}" data-id="${escapeText(job.id)}">
+        <article class="call${job.incentivePerHour > 0 ? " inc" : ""}${postedWithinLastWeek(job) ? " recent" : ""}${job.id === selectedId ? " on" : ""}" data-id="${escapeText(job.id)}">
           <h3><button type="button" class="call-title" aria-haspopup="dialog">#${escapeText(job.id)} ${escapeText(job.jobClass)}</button></h3>
           <div class="meta">${escapeText(job.employer)} · ${escapeText(job.site)}${job.city ? " · " + escapeText(job.city) : ""}</div>
           <div class="payline">${job.miles == null ? "" : "<strong>" + milesText(job.miles) + "</strong> · "}<strong>${totalHourly(job) == null ? "Hourly pay not listed" : hourly(totalHourly(job))}</strong></div>
@@ -885,6 +917,7 @@
           ${row("Schedule", job.schedule)}
           ${row("Dispatch", job.dispatchType)}
           ${row("Start", job.startDate)}
+          ${row("Posted", job.postingDate)}
           ${row("Drug free", job.drugFree ? "Yes" : "Not marked")}
           ${row("Foreman", job.foreman)}
           ${row("Required certifications", certs)}
@@ -1084,11 +1117,12 @@
       }
       for (const site of sites.values()) {
         const hasIncentive = site.jobs.some((job) => job.incentivePerHour > 0);
+        const hasRecent = site.jobs.some((job) => postedWithinLastWeek(job));
         const addons = [...new Set(site.jobs.filter((job) => job.incentivePerHour > 0).map((job) => addonLabel(job.incentivePerHour)))];
         const marker = L.marker([site.lat, site.lng], {
           title: `${site.jobs[0].site || "Jobsite"}: ${site.jobs.length} ${site.jobs.length === 1 ? "call" : "calls"}`,
           icon: L.divIcon({
-            className: `site-pin${hasIncentive ? " incentive" : ""}`,
+            className: `site-pin${hasIncentive ? " incentive" : ""}${hasRecent ? " recent" : ""}`,
             iconSize: [44, 44],
           }),
         }).addTo(map);
