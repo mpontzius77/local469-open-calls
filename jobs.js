@@ -1,5 +1,5 @@
 window.JOB_DATA = {
-  "captured": "December 18, 2026, 10:12 PM MST",
+  "captured": "December 19, 2026, 5:01 PM MST",
   "scale": 53.85,
   "jobs": [
     {
@@ -1679,7 +1679,7 @@ window.JOB_DATA = {
       "contract": "",
       "drugFree": true,
       "qualifications": "BTJ Pipefitter. MUST be able to pass a background check. Working in tight spaces, at heights and in racks.",
-      "reportInstructions": "First Day at 6:30am report to the Shop: 1320 W. Warner Rd. Tempe, AZ. Second Day at 5:30am report to the Jobsite. All new hires are required to have two forms of ID, that are original or certified copies and current. Pictures and photocopies are not allowed.",
+      "reportInstructions": "First Day at 6:30am report to the Shop: 1320 W. Warner Rd. Tempe, AZ. Second Day at 5:30am report to the Jobsite. All new hires are required to have two forms of ID, that are original or certified copies and current. Pictures and photocopies are not",
       "foreman": "Nate Cole"
     },
     {
