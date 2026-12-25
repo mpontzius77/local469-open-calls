@@ -1,5 +1,5 @@
 window.JOB_DATA = {
-  "captured": "December 23, 2026, 5:01 PM MST",
+  "captured": "December 24, 2026, 5:01 PM MST",
   "scale": 53.85,
   "jobs": [
     {
