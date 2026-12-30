@@ -170,11 +170,21 @@ def drug_free(page: str) -> bool:
     return bool(match and match.group(1) == "1")
 
 
-def incentive_for(job_class: str, comment: str) -> tuple[float, str]:
+def incentive_for(job_class: str, comment: str, posted_pay: float) -> tuple[float, str]:
+    """Hourly incentive is extra on top of the posted rate, only when the call text says so."""
     upper = comment.upper()
-    if "INCENTIVE" not in upper and "+$" not in upper:
-        return 0.0, ""
     welder = bool(re.search(r"weld|supervis", job_class, re.I))
+    has_incentive_lang = bool(
+        "INCENTIVE" in upper
+        or re.search(
+            r"\+\s*\$\s*\d+(?:\.\d+)?\s+FOR\s+(?:WELD|ALL\s+OTHER)",
+            upper,
+        )
+        or re.search(r"FOR\s+WELDERS?\s+AND\s+SUPERVISION", upper)
+        or re.search(r"ALL\s+OTHER\s+(?:HANDS|JM)", upper)
+    )
+    if not has_incentive_lang:
+        return 0.0, ""
 
     def amount(patterns: list[str]) -> float | None:
         for pattern in patterns:
@@ -185,35 +195,58 @@ def incentive_for(job_class: str, comment: str) -> tuple[float, str]:
 
     welder_amt = amount(
         [
-            r"\+\s*\$\s*(\d+(?:\.\d+)?)\s+FOR WELD",
-            r"WELDER[^$]{0,50}\+\s*\$?\s*(\d+(?:\.\d+)?)",
+            r"WELDER(?:S)?\s+AND\s+SUPERVISION\s+INCENTIVE\s*\+\s*\$?\s*(\d+(?:\.\d+)?)",
+            r"\+\s*\$\s*(\d+(?:\.\d+)?)\s+FOR\s+WELDERS?\s+AND\s+SUPERVISION",
+            r"\+\s*\$\s*(\d+(?:\.\d+)?)\s+FOR\s+WELD",
+            r"FOR\s+WELDERS?\s+AND\s+SUPERVISION[^$]{0,40}\+\s*\$?\s*(\d+(?:\.\d+)?)",
         ]
     )
     other_amt = amount(
         [
-            r"\+\s*\$\s*(\d+(?:\.\d+)?)\s+FOR ALL OTHER",
-            r"ALL OTHER[^$]{0,50}\+\s*\$?\s*(\d+(?:\.\d+)?)",
+            r"ALL\s+OTHER\s+(?:HANDS|JM)[^$]{0,40}\+\s*\$?\s*(\d+(?:\.\d+)?)",
+            r"\+\s*\$\s*(\d+(?:\.\d+)?)\s+FOR\s+ALL\s+OTHER",
+            r"ALL\s+OTHER\s+(?:HANDS|JM)\s+INCENTIVE\s*\+\s*\$?\s*(\d+(?:\.\d+)?)",
         ]
     )
-    if welder and welder_amt:
+
+    extra = 0.0
+    note = ""
+    if welder and welder_amt is not None:
+        extra = welder_amt
         note = f"Call states welder and supervision incentive +${welder_amt:g}/hour."
-        return welder_amt, note
-    if not welder and other_amt:
+    elif not welder and other_amt is not None:
+        extra = other_amt
         note = f"Call states all other hands incentive +${other_amt:g}/hour."
-        return other_amt, note
-    return 0.0, ""
+    else:
+        return 0.0, ""
+
+    if extra <= 0 or extra > 15:
+        return 0.0, ""
+    if posted_pay > 0 and extra >= posted_pay:
+        return 0.0, ""
+    if abs(extra - posted_pay) < 0.01:
+        return 0.0, ""
+    return extra, note
 
 
-def previous_coords() -> dict[str, tuple[float, float]]:
+def previous_jobs_file() -> dict:
     path = ROOT / "jobs.json"
     if not path.exists():
         return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def previous_coords() -> dict[str, tuple[float, float]]:
+    data = previous_jobs_file()
     found = {}
     for job in data.get("jobs", []):
         if job.get("mapped") and job.get("fullAddress") and job.get("lat") is not None:
             found[normalize(job["fullAddress"])] = (job["lat"], job["lng"])
     return found
+
+
+def previous_job_ids() -> set[str]:
+    return {job["id"] for job in previous_jobs_file().get("jobs", [])}
 
 
 def normalize(value: str) -> str:
@@ -264,6 +297,7 @@ def stamp() -> str:
 
 def main() -> None:
     load_env()
+    prior_ids = previous_job_ids()
     session = Session()
     session.login()
     listed = parse_list(session.call(BASE + "/viewjoborder/memberjoborder/"))
@@ -273,7 +307,7 @@ def main() -> None:
     for row in listed:
         page = session.call(BASE + f"/joborder/read/{row['id']}")
         comment = text_between(page, "comment")
-        extra, note = incentive_for(row["jobClass"], comment)
+        extra, note = incentive_for(row["jobClass"], comment, row["pay"])
         site_key = script_value(page, "ddlSite")
         report_key = script_value(page, "ddlReportTokey") or site_key
         site = site_details(session, site_key, sites) if site_key else {}
@@ -338,12 +372,16 @@ def main() -> None:
             }
         )
     jobs.sort(key=lambda job: job["id"])
-    payload = {"captured": stamp(), "scale": SCALE, "jobs": jobs}
+    new_ids = sorted(job["id"] for job in jobs if job["id"] not in prior_ids)
+    payload = {"captured": stamp(), "scale": SCALE, "newIds": new_ids, "jobs": jobs}
     text = json.dumps(payload, indent=2)
     (ROOT / "jobs.json").write_text(text + "\n", encoding="utf-8")
     (ROOT / "jobs.js").write_text("window.JOB_DATA = " + text + ";\n", encoding="utf-8")
     pinned = sum(1 for job in jobs if job["mapped"])
-    print(f"{len(jobs)} calls, {pinned} pinned, captured {payload['captured']}")
+    print(
+        f"{len(jobs)} calls, {pinned} pinned, {len(new_ids)} new since last capture, "
+        f"captured {payload['captured']}"
+    )
 
 
 if __name__ == "__main__":
