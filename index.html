@@ -623,7 +623,8 @@
       if (!(job.incentivePerHour > 0)) return 0;
       if (job.nationwide) {
         if (job.pay > 0) return job.incentivePerHour;
-        return (job.incentiveNote || "").trim() ? job.incentivePerHour : 0;
+        const stated = [job.incentiveNote, job.bonuses].join(" ");
+        return /incentive|over scale/i.test(stated) ? job.incentivePerHour : 0;
       }
       return job.incentivePerHour;
     }

@@ -373,6 +373,9 @@ def main() -> None:
         )
     jobs.sort(key=lambda job: job["id"])
     new_ids = sorted(job["id"] for job in jobs if job["id"] not in prior_ids)
+    if not new_ids and {job["id"] for job in jobs} == prior_ids:
+        kept = previous_jobs_file().get("newIds") or []
+        new_ids = sorted(str(job_id) for job_id in kept if str(job_id) in prior_ids)
     payload = {"captured": stamp(), "scale": SCALE, "newIds": new_ids, "jobs": jobs}
     text = json.dumps(payload, indent=2)
     (ROOT / "jobs.json").write_text(text + "\n", encoding="utf-8")
